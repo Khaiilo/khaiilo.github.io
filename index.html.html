@@ -1,0 +1,2853 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khai Lộ — Đơn giản hóa pháp luật, khai mở con đường kinh doanh</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Be Vietnam Pro"', 'sans-serif'],
+            legal: ['"Times New Roman"', 'Times', 'serif'],
+          },
+          colors: {
+            sage: {
+              50: '#F4F9FF',
+              100: '#E5F1FF',
+              200: '#C6E0FF',
+              300: '#9CC8FF',
+              400: '#6BA9FA',
+              500: '#4689EC',
+              600: '#2E6CD4',
+              700: '#2253AD',
+              800: '#1D438A',
+              900: '#17346B',
+            },
+            beige: {
+              50: '#FDFBF7',
+              100: '#F7F3EB',
+              200: '#EFE8DC',
+              300: '#E2D8C7',
+              400: '#CFC1AA',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #F7F3EB;
+      color: #17346B;
+    }
+
+    /* Chuẩn font hành chính pháp lý Việt Nam Times New Roman */
+    .legal-doc-font,
+    .legal-doc-font * {
+      font-family: 'Times New Roman', Times, serif !important;
+    }
+
+    /* Hoạt ảnh nổi nhẹ cho nhân vật AI và biểu tượng pháp lý */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(1.5deg); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      70% { transform: scale(1.12); opacity: 0; }
+      100% { transform: scale(0.95); opacity: 0; }
+    }
+    @keyframes scanBeam {
+      0% { top: 0%; }
+      50% { top: 92%; }
+      100% { top: 0%; }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+    .animate-float-delay-1 {
+      animation: floatSlow 4.5s ease-in-out 0.8s infinite;
+    }
+    .animate-float-delay-2 {
+      animation: floatSlow 5s ease-in-out 1.6s infinite;
+    }
+    .animate-pulse-ring {
+      animation: pulseRing 2.5s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+    }
+    .scan-beam {
+      animation: scanBeam 2.2s ease-in-out infinite;
+    }
+
+    /* Custom scrollbar tinh tế tone xanh dương pastel */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F7F3EB;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C6E0FF;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6BA9FA;
+    }
+
+    /* Highlight điều khoản rủi ro trong AI Scan */
+    .risk-clause {
+      background-color: #FEE2E2;
+      border-bottom: 2px dashed #DC2626;
+      color: #991B1B;
+      padding: 2px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 600;
+    }
+    .risk-clause:hover, .risk-clause.active-clause {
+      background-color: #FECACA;
+      box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.2);
+    }
+
+    /* In PDF sạch sẽ chuẩn Times New Roman */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printArea, #printArea * {
+        visibility: visible;
+        font-family: 'Times New Roman', Times, serif !important;
+      }
+      #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sage-200 selection:text-sage-900">
+
+  <!-- ===================================================================== -->
+  <!-- MÀN HÌNH 0: CHATBOT AI KHỞI NGHIỆP ("KHAI LỘ AI")                      -->
+  <!-- ===================================================================== -->
+  <section id="onboardingScreen" class="min-h-screen flex flex-col justify-between bg-gradient-to-br from-beige-100 via-white to-sage-100 relative overflow-hidden">
+    <!-- Các icon pháp lý trang trí nền nổi nhẹ -->
+    <div class="pointer-events-none select-none">
+      <!-- Cán cân công lý -->
+      <div class="hidden md:flex items-center justify-center w-16 h-16 rounded-3xl bg-white/80 shadow-sm border border-sage-200/70 text-sage-500 absolute top-24 left-12 animate-float">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4h14M5 7l-3 6h6l-3-6zm14 0l-3 6h6l-3-6zM5 7h14" />
+        </svg>
+      </div>
+      <!-- Khiên bảo vệ pháp lý -->
+      <div class="hidden md:flex items-center justify-center w-14 h-14 rounded-3xl bg-sage-100/90 shadow-sm border border-sage-200 text-sage-600 absolute bottom-28 left-20 animate-float-delay-1">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      </div>
+      <!-- Văn bản luật / Giấy phép -->
+      <div class="hidden md:flex items-center justify-center w-16 h-16 rounded-3xl bg-beige-200/80 shadow-sm border border-beige-300 text-sage-700 absolute top-28 right-14 animate-float-delay-2">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      </div>
+      <!-- Búa thẩm phán / Quy định -->
+      <div class="hidden lg:flex items-center justify-center w-14 h-14 rounded-3xl bg-white/80 shadow-sm border border-sage-200 text-sage-500 absolute bottom-32 right-24 animate-float">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- Header màn Chatbot -->
+    <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-3 flex items-center justify-between z-10">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-sage-400 text-white flex items-center justify-center shadow-md shadow-sage-400/20">
+          <!-- Logo Khai Lộ: La bàn & Lá mầm -->
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2.2 5.3-5.3 2.2 2.2-5.3 5.3-2.2z" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-xl font-extrabold tracking-tight text-sage-900">Khai Lộ</span>
+          <span class="hidden sm:inline-block ml-2 text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700">Trợ lý Pháp lý AI</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="openAuthModal()" id="onboardingAuthBtn" class="px-4 py-2 rounded-full text-sm font-semibold text-sage-700 bg-white border border-sage-200 hover:bg-sage-50 transition shadow-sm">
+          Đăng nhập
+        </button>
+        <button onclick="skipToDemoDashboard()" class="px-4 py-2 rounded-full text-sm font-semibold text-white bg-sage-500 hover:bg-sage-600 transition shadow-sm flex items-center gap-1.5">
+          <span>Vào Dashboard mẫu</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Trung tâm Chatbot AI -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-4 flex flex-col justify-center z-10">
+      <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-xl shadow-sage-900/5 border border-sage-200/80 overflow-hidden flex flex-col max-h-[82vh]">
+        <!-- Thanh trạng thái Chatbot & Nhân vật AI -->
+        <div class="bg-gradient-to-r from-sage-100 via-beige-100 to-sage-100 px-5 sm:px-7 py-4 border-b border-sage-200/70 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3.5">
+            <!-- Nhân vật Chatbot AI chuyển động nhẹ -->
+            <div class="relative">
+              <span class="absolute inset-0 rounded-2xl bg-sage-400 animate-pulse-ring"></span>
+              <div class="relative w-13 h-13 w-12 h-12 rounded-2xl bg-gradient-to-br from-sage-400 to-sage-600 text-white flex items-center justify-center shadow-md animate-float">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                  <rect x="3" y="6" width="18" height="13" rx="5" />
+                  <path d="M12 2v4M8 2h8" stroke-linecap="round" />
+                  <circle cx="9" cy="12" r="1.3" fill="currentColor" />
+                  <circle cx="15" cy="12" r="1.3" fill="currentColor" />
+                  <path d="M9.5 15.5c1.2 1 3.8 1 5 0" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-500 border-2 border-white"></span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h1 class="font-bold text-base sm:text-lg text-sage-900">Khai Lộ AI — Cố Vấn Mở Quán</h1>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-white text-sage-600 border border-sage-200">Trực tuyến</span>
+              </div>
+              <p class="text-xs sm:text-sm text-sage-600">Chẩn đoán giấy phép kinh doanh, VSATTP, PCCC & thuế chỉ trong 60 giây</p>
+            </div>
+          </div>
+
+          <!-- Tiến trình câu hỏi -->
+          <div class="flex items-center gap-2.5 bg-white/80 px-3.5 py-1.5 rounded-full border border-sage-200">
+            <span class="text-xs font-semibold text-sage-700">Tiến độ:</span>
+            <div class="w-24 h-2 bg-beige-200 rounded-full overflow-hidden">
+              <div id="chatProgressBar" class="h-full bg-sage-500 rounded-full transition-all duration-500" style="width: 10%"></div>
+            </div>
+            <span id="chatProgressText" class="text-xs font-bold text-sage-700">0/8</span>
+          </div>
+        </div>
+
+        <!-- Khung hội thoại -->
+        <div id="chatMessages" class="flex-1 overflow-y-auto p-5 sm:p-7 space-y-4 bg-beige-50/50">
+          <!-- Tin nhắn chào mừng sẽ được render bằng JS -->
+        </div>
+
+        <!-- Khu vực lựa chọn gợi ý / nhập liệu -->
+        <div id="chatInputArea" class="p-4 sm:p-5 bg-white border-t border-sage-200/70">
+          <!-- Render động các chip gợi ý và ô nhập liệu -->
+        </div>
+      </div>
+    </main>
+
+    <!-- Dòng sứ mệnh cuối trang -->
+    <footer class="py-3 text-center text-xs sm:text-sm font-medium text-sage-700 z-10">
+      ✦ "Đơn giản hóa pháp luật - khai mở con đường kinh doanh" ✦
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MÀN HÌNH CHÍNH: DASHBOARD & CÁC PHÂN HỆ QUẢN TRỊ                      -->
+  <!-- ===================================================================== -->
+  <div id="mainApp" class="hidden min-h-screen flex bg-beige-100">
+    <!-- Overlay mobile cho Sidebar -->
+    <div id="sidebarBackdrop" onclick="toggleMobileSidebar(false)" class="fixed inset-0 bg-sage-900/30 backdrop-blur-xs z-30 hidden lg:hidden"></div>
+
+    <!-- SIDEBAR BÊN TRÁI (Có thể thu gọn / mở rộng) -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen bg-white border-r border-sage-200/80 flex flex-col justify-between transition-all duration-300 w-72 -translate-x-full lg:translate-x-0 shadow-lg lg:shadow-none">
+      <div>
+        <!-- Logo & Nút thu gọn -->
+        <div class="h-18 px-4 py-4 flex items-center justify-between border-b border-beige-200">
+          <div class="flex items-center gap-3 overflow-hidden">
+            <div class="w-10 h-10 rounded-2xl bg-sage-400 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 2a10 10 0 100 20 10 10 0 000-20zm3.5 6.5l-2.2 5.3-5.3 2.2 2.2-5.3 5.3-2.2z" />
+              </svg>
+            </div>
+            <div class="sidebar-label transition-opacity duration-200 whitespace-nowrap">
+              <div class="font-extrabold text-lg text-sage-900 leading-tight">Khai Lộ</div>
+              <div class="text-[11px] font-medium text-sage-500">Pháp lý & Quản trị quán</div>
+            </div>
+          </div>
+
+          <!-- Nút thu gọn desktop -->
+          <button onclick="toggleSidebarCollapse()" title="Thu gọn / Mở rộng menu" class="hidden lg:flex w-8 h-8 rounded-full bg-beige-100 hover:bg-sage-100 text-sage-700 items-center justify-center transition">
+            <svg id="collapseIcon" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <!-- Nút đóng mobile -->
+          <button onclick="toggleMobileSidebar(false)" class="lg:hidden w-8 h-8 rounded-full bg-beige-100 text-sage-700 flex items-center justify-center">
+            ✕
+          </button>
+        </div>
+
+        <!-- Danh sách Menu -->
+        <nav class="p-3 space-y-1.5">
+          <button onclick="switchTab('dashboard')" data-tab="dashboard" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-semibold transition bg-sage-100 text-sage-900">
+            <svg class="w-5 h-5 shrink-0 text-sage-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span class="sidebar-label truncate">Tổng quan cửa hàng</span>
+          </button>
+
+          <button onclick="switchTab('aiscan')" data-tab="aiscan" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-semibold text-sage-700 hover:bg-beige-100 transition">
+            <svg class="w-5 h-5 shrink-0 text-sage-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+            <span class="sidebar-label truncate">AI Scan Hợp Đồng</span>
+          </button>
+
+          <button onclick="switchTab('documents')" data-tab="documents" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-semibold text-sage-700 hover:bg-beige-100 transition">
+            <svg class="w-5 h-5 shrink-0 text-sage-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z" />
+            </svg>
+            <span class="sidebar-label truncate">Kho Hồ Sơ & Mẫu Đơn</span>
+          </button>
+
+          <button onclick="switchTab('decrees')" data-tab="decrees" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-sage-700 hover:bg-beige-100 transition">
+            <div class="flex items-center gap-3 overflow-hidden">
+              <svg class="w-5 h-5 shrink-0 text-sage-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+              </svg>
+              <span class="sidebar-label truncate">Cập Nhật Nghị Định</span>
+            </div>
+            <span id="sidebarDecreeBadge" class="sidebar-label px-2 py-0.5 text-[11px] font-bold rounded-full bg-rose-500 text-white shadow-xs">3 mới</span>
+          </button>
+
+          <button onclick="switchTab('revenue')" data-tab="revenue" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-semibold text-sage-700 hover:bg-beige-100 transition">
+            <svg class="w-5 h-5 shrink-0 text-sage-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+            </svg>
+            <span class="sidebar-label truncate">Kiểm Soát Doanh Thu</span>
+          </button>
+
+          <button onclick="switchTab('experts')" data-tab="experts" class="nav-item w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-sage-700 hover:bg-beige-100 transition">
+            <div class="flex items-center gap-3 overflow-hidden">
+              <svg class="w-5 h-5 shrink-0 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span class="sidebar-label truncate">Kết Nối Chuyên Gia</span>
+            </div>
+            <span class="sidebar-label px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-100 text-amber-800 border border-amber-300">PRO</span>
+          </button>
+
+          <button onclick="switchTab('forum')" data-tab="forum" class="nav-item w-full flex items-center gap-3 px-3.5 py-3 rounded-2xl text-sm font-semibold text-sage-700 hover:bg-beige-100 transition">
+            <svg class="w-5 h-5 shrink-0 text-sage-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+            </svg>
+            <span class="sidebar-label truncate">Diễn Đàn Kinh Doanh</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Card gợi ý tư vấn lại bằng AI ở đáy sidebar -->
+      <div class="p-3.5 sidebar-label">
+        <div class="p-4 rounded-3xl bg-gradient-to-br from-sage-100 to-beige-100 border border-sage-200/80">
+          <div class="flex items-center gap-2 text-sage-800 font-bold text-xs mb-1">
+            <span>🤖 Khai Lộ AI</span>
+          </div>
+          <p class="text-xs text-sage-600 leading-relaxed mb-3">Thay đổi quy mô hoặc mô hình quán? Hãy để AI rà soát lại giấy phép.</p>
+          <button onclick="returnToChatbot()" class="w-full py-2 px-3 rounded-full bg-white hover:bg-sage-500 hover:text-white text-sage-700 text-xs font-bold border border-sage-200 transition shadow-xs">
+            Tư vấn lại với AI
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- KHU VỰC NỘI DUNG CHÍNH BÊN PHẢI -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Header -->
+      <header class="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-sage-200/70 px-4 sm:px-8 py-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleMobileSidebar(true)" class="lg:hidden p-2.5 rounded-2xl bg-beige-100 text-sage-800 hover:bg-sage-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="headerStoreName" class="font-bold text-base sm:text-lg text-sage-900">Tiệm Cà Phê Mộc Miên</span>
+              <span id="headerStoreBadge" class="hidden sm:inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-700">Hộ kinh doanh</span>
+            </div>
+            <p id="headerPageSubtitle" class="text-xs text-sage-500">Bảng điều khiển pháp lý & vận hành tổng quan</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Chuông thông báo nghị định mới -->
+          <button onclick="switchTab('decrees')" class="relative p-2.5 rounded-full bg-beige-100 hover:bg-sage-100 text-sage-700 transition" title="Thông báo nghị định mới">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span id="headerNotifDot" class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+          </button>
+
+          <!-- Nút Đăng nhập / Tài khoản -->
+          <button onclick="openAuthModal()" id="mainAuthBtn" class="flex items-center gap-2 px-4 py-2 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs sm:text-sm font-semibold transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span id="authBtnLabel">Đăng nhập / OTP</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Vùng hiển thị từng tab chức năng -->
+      <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: DASHBOARD TỔNG QUAN                                      -->
+        <!-- =============================================================== -->
+        <section id="tab-dashboard" class="tab-content space-y-6">
+          <!-- Thẻ chào mừng & Hồ sơ định danh quán -->
+          <div class="bg-white rounded-3xl p-6 sm:p-7 border border-sage-200/80 shadow-xs">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-beige-200">
+              <div>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold mb-2">
+                  <span>🌿 Hồ sơ định danh cơ sở kinh doanh</span>
+                </span>
+                <h2 id="dashStoreTitle" class="text-2xl font-extrabold text-sage-900">Tiệm Cà Phê Mộc Miên</h2>
+                <p id="dashStoreSummary" class="text-sm text-sage-600 mt-1">Lĩnh vực: Cà phê • Mô hình: Phục vụ tại chỗ & Mang đi • Phân khúc: Phổ thông</p>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <button onclick="returnToChatbot()" class="px-4 py-2.5 rounded-full bg-beige-100 hover:bg-beige-200 text-sage-800 text-xs sm:text-sm font-semibold transition">
+                  ✎ Cập nhật thông tin quán
+                </button>
+                <button onclick="switchTab('documents')" class="px-4 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs sm:text-sm font-semibold transition shadow-xs">
+                  + Tạo mẫu hồ sơ ngay
+                </button>
+              </div>
+            </div>
+
+            <!-- Grid 6 thông số cốt lõi của quán -->
+            <div id="dashStoreGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 pt-5">
+              <!-- Render động từ storeProfile -->
+            </div>
+          </div>
+
+          <!-- Hàng 2: Checklist Pháp Lý Thông Minh + Hạn Thuế & Cảnh Báo -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Cột trái (7 cols): Checklist giấy tờ cần thiết -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div>
+                    <h3 class="text-lg font-bold text-sage-900">📋 Checklist Giấy Tờ Pháp Lý Của Quán</h3>
+                    <p class="text-xs text-sage-500">Đánh dấu các giấy tờ đã hoàn thiện để theo dõi tiến độ khai trương hợp pháp</p>
+                  </div>
+                  <span id="checklistPercentBadge" class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 font-extrabold text-sm">33%</span>
+                </div>
+
+                <!-- Thanh tiến độ -->
+                <div class="w-full h-3 bg-beige-200 rounded-full overflow-hidden mb-5">
+                  <div id="checklistProgressBar" class="h-full bg-gradient-to-r from-sage-400 to-sage-600 rounded-full transition-all duration-500" style="width: 33%"></div>
+                </div>
+
+                <!-- Danh sách giấy tờ -->
+                <div id="dashboardChecklistContainer" class="space-y-3">
+                  <!-- Render động -->
+                </div>
+              </div>
+
+              <div class="mt-5 pt-4 border-t border-beige-200 flex items-center justify-between text-xs text-sage-600">
+                <span>💡 Mẹo: Bạn có thể tạo tự động các biểu mẫu này tại mục Kho Hồ Sơ.</span>
+                <button onclick="switchTab('documents')" class="font-bold text-sage-700 hover:underline">Đi tới Kho Hồ Sơ →</button>
+              </div>
+            </div>
+
+            <!-- Cột phải (5 cols): Hạn nộp thuế & Lối tắt công cụ -->
+            <div class="lg:col-span-5 space-y-6">
+              <!-- Khung nhắc hạn thuế -->
+              <div class="bg-gradient-to-br from-beige-100 via-white to-sage-50 rounded-3xl p-6 border border-beige-300 shadow-xs">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">⏰ Lịch Thuế & Kê Khai Quan Trọng</span>
+                  <span class="text-xs font-semibold text-sage-600">Năm 2026</span>
+                </div>
+                <h3 class="text-base font-bold text-sage-900 mb-3">Các mốc thời gian chủ quán cần lưu ý</h3>
+                <div class="space-y-3">
+                  <div class="p-3.5 rounded-2xl bg-white border border-amber-200/80 flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 font-extrabold text-xs flex flex-col items-center justify-center shrink-0">
+                      <span>30</span>
+                      <span>TH1</span>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-sage-900">Nộp Lệ phí môn bài hàng năm</div>
+                      <p class="text-xs text-sage-600 mt-0.5">Miễn lệ phí năm đầu tiên mới thành lập. Từ năm thứ 2 nộp chậm nhất ngày 30/01.</p>
+                    </div>
+                  </div>
+
+                  <div class="p-3.5 rounded-2xl bg-white border border-rose-200 flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 font-extrabold text-xs flex flex-col items-center justify-center shrink-0">
+                      <span>31</span>
+                      <span>TH1</span>
+                    </div>
+                    <div>
+                      <div class="text-sm font-bold text-sage-900">Nộp Tờ khai & Thuế Quý IV (mẫu 01/CNKD)</div>
+                      <p class="text-xs text-sage-600 mt-0.5">Hạn chót ngày cuối cùng của tháng đầu quý tiếp theo đối với hộ nộp thuế theo kê khai.</p>
+                    </div>
+                  </div>
+                </div>
+                <button onclick="switchTab('revenue')" class="mt-4 w-full py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold transition">
+                  Tính thuế dự kiến theo doanh thu quán →
+                </button>
+              </div>
+
+              <!-- Lối tắt nhanh 3 công cụ -->
+              <div class="bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+                <h3 class="text-base font-bold text-sage-900 mb-3">⚡ Công Cụ Hỗ Trợ Nhanh</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <button onclick="switchTab('aiscan')" class="p-3.5 rounded-2xl bg-sage-50 hover:bg-sage-100 border border-sage-200 text-left transition group">
+                    <div class="text-lg mb-1">🔍</div>
+                    <div class="text-sm font-bold text-sage-900 group-hover:text-sage-700">AI Scan Hợp Đồng</div>
+                    <div class="text-xs text-sage-600">Bắt lỗi bẫy hợp đồng thuê mặt bằng</div>
+                  </button>
+                  <button onclick="switchTab('experts')" class="p-3.5 rounded-2xl bg-beige-100 hover:bg-beige-200 border border-beige-300 text-left transition group">
+                    <div class="text-lg mb-1">⚖️</div>
+                    <div class="text-sm font-bold text-sage-900">Hỏi Luật Sư 1-1</div>
+                    <div class="text-xs text-sage-600">Tư vấn gỡ rối PCCC, thuế, mặt bằng</div>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: AI SCAN (SMART CONTRACT AUDIT)                           -->
+        <!-- =============================================================== -->
+        <section id="tab-aiscan" class="tab-content hidden space-y-6">
+          <div class="bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">Smart Contract Audit</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-sage-900 mt-1.5">AI Scan — Rà Soát Rủi Ro Hợp Đồng & Hồ Sơ</h2>
+                <p class="text-sm text-sage-600">Tải lên hợp đồng thuê mặt bằng, hợp đồng nhà cung cấp để AI phát hiện điều khoản bất lợi & trích dẫn luật.</p>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                <button onclick="loadSampleContract('lease')" class="px-4 py-2.5 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-800 text-xs font-bold transition">
+                  📄 Quét mẫu: HĐ Thuê Mặt Bằng
+                </button>
+                <button onclick="loadSampleContract('supplier')" class="px-4 py-2.5 rounded-full bg-beige-200 hover:bg-beige-300 text-sage-900 text-xs font-bold transition">
+                  📦 Quét mẫu: HĐ Nhà Cung Cấp
+                </button>
+              </div>
+            </div>
+
+            <!-- Khu vực Drag & Drop -->
+            <div id="dropZone" class="relative border-2 border-dashed border-sage-300 hover:border-sage-500 bg-beige-50/80 rounded-3xl p-6 text-center transition cursor-pointer" onclick="document.getElementById('contractFileInput').click()">
+              <input type="file" id="contractFileInput" class="hidden" accept=".pdf,.doc,.docx,.txt,.jpg,.png" onchange="handleContractFileUpload(event)" />
+              <div class="w-12 h-12 rounded-2xl bg-white shadow-xs border border-sage-200 text-sage-600 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+              </div>
+              <p class="text-sm font-bold text-sage-900">Kéo thả tệp hợp đồng vào đây hoặc <span class="text-sage-600 underline">bấm để chọn tệp</span></p>
+              <p class="text-xs text-sage-500 mt-1">Hỗ trợ PDF, DOCX, JPG, PNG (Tối đa 20MB) • Bảo mật dữ liệu tuyệt đối</p>
+
+              <!-- Hiệu ứng đang quét AI -->
+              <div id="aiScanningOverlay" class="hidden absolute inset-0 bg-white/95 rounded-3xl flex flex-col items-center justify-center z-10 overflow-hidden">
+                <div class="absolute left-0 right-0 h-1 bg-gradient-to-r from-transparent via-sage-500 to-transparent scan-beam"></div>
+                <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-600 flex items-center justify-center mb-2 animate-bounce">🤖</div>
+                <p class="text-sm font-bold text-sage-900">Khai Lộ AI đang đối chiếu điều khoản với Bộ luật Dân sự & Luật Thương mại...</p>
+                <p class="text-xs text-sage-500 mt-1">Đang kiểm tra mức phạt vi phạm, điều kiện đặt cọc & chấm dứt hợp đồng</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kết quả quét: Văn bản bôi đỏ + Panel giải thích luật + Từ điển thuật ngữ -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Cột trái (7 cols): Văn bản hợp đồng có bôi đỏ rủi ro -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-beige-200">
+                <div>
+                  <h3 id="scannedDocTitle" class="text-base font-bold text-sage-900">HỢP ĐỒNG THUÊ MẶT BẰNG KINH DOANH (Bản rà soát AI)</h3>
+                  <p class="text-xs text-rose-600 font-semibold mt-0.5">⚠️ Phát hiện 3 điều khoản rủi ro cao — Bấm vào các đoạn bôi đỏ để xem phân tích luật</p>
+                </div>
+                <button onclick="exportScanReportPDF()" class="px-3.5 py-2 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold transition flex items-center gap-1.5">
+                  <span>📥 Xuất báo cáo PDF</span>
+                </button>
+              </div>
+
+              <div id="scannedContractBody" class="legal-doc-font text-[15px] leading-7 text-gray-900 space-y-4 bg-beige-50/70 p-5 rounded-2xl border border-beige-200">
+                <!-- Nội dung hợp đồng với các span class="risk-clause" render bằng JS -->
+              </div>
+            </div>
+
+            <!-- Cột phải (5 cols): Giải thích điều khoản rủi ro & Từ điển pháp lý -->
+            <div class="lg:col-span-5 space-y-6">
+              <!-- Hộp giải thích rủi ro khi click -->
+              <div id="riskExplanationCard" class="bg-white rounded-3xl p-6 border-2 border-rose-200 shadow-xs">
+                <div class="flex items-center justify-between mb-2">
+                  <span id="riskSeverityBadge" class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-extrabold">🚨 RỦI RO CAO</span>
+                  <span id="riskClauseIndex" class="text-xs font-semibold text-sage-500">Điều khoản #1/3</span>
+                </div>
+                <h4 id="riskTitle" class="text-base font-bold text-sage-900 mb-2">Phạt vi phạm hợp đồng vượt quá mức trần luật định</h4>
+                <p id="riskReason" class="text-xs sm:text-sm text-sage-700 leading-relaxed mb-3">
+                  Hợp đồng quy định mức phạt vi phạm lên tới 25% giá trị hợp đồng. Điều này gây thiệt hại nặng nề cho bên thuê nếu chẳng may chậm thanh toán vài ngày.
+                </p>
+                <div class="p-3.5 rounded-2xl bg-beige-100 border border-beige-300 mb-3">
+                  <div class="text-xs font-bold text-sage-800 mb-1">⚖️ Căn cứ pháp lý trích dẫn:</div>
+                  <p id="riskLawCitation" class="text-xs text-sage-700 leading-relaxed">
+                    <strong>Điều 301 Luật Thương mại 2005:</strong> Mức phạt đối với vi phạm nghĩa vụ hợp đồng không được quá <strong>8%</strong> giá trị phần nghĩa vụ hợp đồng bị vi phạm.
+                  </p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-sage-50 border border-sage-200">
+                  <div class="text-xs font-bold text-sage-800 mb-1">✅ Đề xuất chỉnh sửa có lợi cho bạn:</div>
+                  <p id="riskSuggestion" class="text-xs text-sage-700 italic">
+                    "Mức phạt vi phạm nghĩa vụ thanh toán không vượt quá 8% giá trị phần nghĩa vụ chậm thanh toán theo quy định của Luật Thương mại."
+                  </p>
+                </div>
+              </div>
+
+              <!-- Từ điển thuật ngữ pháp lý đơn giản -->
+              <div class="bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+                <h4 class="text-base font-bold text-sage-900 mb-1">📖 Từ Điển Pháp Lý Bình Dân</h4>
+                <p class="text-xs text-sage-500 mb-3">Giải nghĩa thuật ngữ khó hiểu trong hợp đồng bằng ngôn ngữ đời thường</p>
+                <input type="text" id="glossarySearchInput" oninput="filterGlossary()" placeholder="Tìm thuật ngữ (vd: cọc, bất khả kháng...)" class="w-full px-4 py-2 rounded-full bg-beige-100 border border-beige-300 text-xs focus:outline-none focus:border-sage-500 mb-3" />
+                <div id="glossaryList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                  <!-- Render động -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: KHO HỒ SƠ & TRÌNH TẠO MẪU TỰ ĐỘNG                        -->
+        <!-- =============================================================== -->
+        <section id="tab-documents" class="tab-content hidden space-y-6">
+          <!-- Phần 1: Trình tạo mẫu hồ sơ tự động -->
+          <div class="bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+            <div class="mb-5">
+              <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">Tự động hóa giấy tờ</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-sage-900 mt-1.5">Trình Tạo Mẫu Hồ Sơ Pháp Lý Thông Minh</h2>
+              <p class="text-sm text-sage-600">Chọn mẫu đơn cần thiết, điền thông tin cơ bản — hệ thống tự động điền thông tin quán của bạn vào biểu mẫu chuẩn.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              <!-- Form nhập liệu bên trái -->
+              <div class="lg:col-span-5 space-y-4 bg-beige-50 p-5 rounded-3xl border border-beige-200">
+                <div>
+                  <label class="block text-xs font-bold text-sage-800 mb-1.5">1. Chọn loại mẫu hồ sơ cần tạo</label>
+                  <select id="templateSelector" onchange="updateTemplatePreview()" class="w-full px-4 py-2.5 rounded-2xl bg-white border border-sage-300 text-sm font-semibold text-sage-900 focus:outline-none focus:border-sage-500">
+                    <option value="hkd">Giấy đề nghị đăng ký Hộ kinh doanh</option>
+                    <option value="vsattp">Đơn đề nghị cấp Giấy chứng nhận VSATTP</option>
+                    <option value="pccc">Bản cam kết & Phương án PCCC cơ sở</option>
+                    <option value="hdld">Hợp đồng lao động nhân viên thời vụ/part-time</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-sage-800 mb-1">Tên quán / Cơ sở</label>
+                    <input type="text" id="tplStoreName" oninput="updateTemplatePreview()" class="w-full px-3.5 py-2 rounded-2xl bg-white border border-sage-200 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-sage-800 mb-1">Diện tích (m²)</label>
+                    <input type="text" id="tplArea" oninput="updateTemplatePreview()" class="w-full px-3.5 py-2 rounded-2xl bg-white border border-sage-200 text-sm" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-sage-800 mb-1">Họ và tên chủ cơ sở / Người đại diện</label>
+                  <input type="text" id="tplOwnerName" oninput="updateTemplatePreview()" value="Nguyễn Minh Anh" class="w-full px-3.5 py-2 rounded-2xl bg-white border border-sage-200 text-sm" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-xs font-bold text-sage-800 mb-1">Số CCCD</label>
+                    <input type="text" id="tplCCCD" oninput="updateTemplatePreview()" value="001198012345" class="w-full px-3.5 py-2 rounded-2xl bg-white border border-sage-200 text-sm" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-sage-800 mb-1">Vốn kinh doanh (VNĐ)</label>
+                    <input type="text" id="tplCapital" oninput="updateTemplatePreview()" value="150.000.000" class="w-full px-3.5 py-2 rounded-2xl bg-white border border-sage-200 text-sm" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-sage-800 mb-1">Địa chỉ địa điểm kinh doanh</label>
+                  <input type="text" id="tplAddress" oninput="updateTemplatePreview()" value="Số 28 Phố Nguyễn Văn Lộc, Phường Mộ Lao, Quận Hà Đông, Hà Nội" class="w-full px-3.5 py-2 rounded-2xl bg-white border border-sage-200 text-sm" />
+                </div>
+
+                <div class="pt-2 flex flex-wrap gap-2.5">
+                  <button onclick="saveGeneratedDocument()" class="flex-1 py-2.5 px-4 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs sm:text-sm font-bold transition shadow-xs">
+                    💾 Lưu vào kho hồ sơ
+                  </button>
+                  <button onclick="downloadGeneratedDoc()" class="py-2.5 px-4 rounded-full bg-white hover:bg-sage-100 text-sage-800 border border-sage-300 text-xs sm:text-sm font-bold transition">
+                    ⬇ Tải xuống
+                  </button>
+                </div>
+              </div>
+
+              <!-- Khung xem trước văn bản thời gian thực bên phải -->
+              <div class="lg:col-span-7 bg-beige-100/70 rounded-3xl p-5 border border-beige-300 flex flex-col">
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-xs font-bold text-sage-700">👁 Xem trước văn bản hành chính (Chuẩn Times New Roman)</span>
+                  <button onclick="printPreviewDocument()" class="text-xs font-bold px-3 py-1.5 rounded-full bg-white text-sage-700 border border-sage-200 hover:bg-sage-50">
+                    🖨 Xuất PDF / In
+                  </button>
+                </div>
+                <div id="templateLivePreview" class="legal-doc-font flex-1 bg-white p-6 sm:p-8 rounded-2xl border border-sage-200 shadow-inner text-[15px] leading-relaxed text-gray-900 overflow-y-auto max-h-[440px]">
+                  <!-- Render động -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Phần 2: Danh sách hồ sơ đã lưu & trạng thái -->
+          <div class="bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <h3 class="text-lg font-bold text-sage-900">🗂 Danh Sách Hồ Sơ Đã Lưu Của Quán</h3>
+                <p class="text-xs text-sage-500">Quản lý trạng thái hoàn thiện, xem chi tiết hoặc xuất file PDF bất cứ lúc nào</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="filterSavedDocs('all')" class="doc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-sage-500 text-white">Tất cả</button>
+                <button onclick="filterSavedDocs('completed')" class="doc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-beige-100 text-sage-700">Đã hoàn thành</button>
+                <button onclick="filterSavedDocs('revision')" class="doc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-beige-100 text-sage-700">Cần sửa đổi</button>
+                <button onclick="filterSavedDocs('missing')" class="doc-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-beige-100 text-sage-700">Còn thiếu</button>
+              </div>
+            </div>
+
+            <div id="savedDocumentsList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Render động -->
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 4: BẢNG CẬP NHẬT NGHỊ ĐỊNH & LUẬT MỚI                       -->
+        <!-- =============================================================== -->
+        <section id="tab-decrees" class="tab-content hidden space-y-6">
+          <div class="bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">🔔 Cập nhật chính sách mới</span>
+                  <span class="text-xs text-sage-500">Đồng bộ theo ngành nghề kinh doanh của bạn</span>
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-sage-900 mt-1.5">Bảng Tin Nghị Định, Thông Tư & Thuế Mới Nhất</h2>
+                <p class="text-sm text-sage-600">Bấm vào từng văn bản để xem tóm tắt tác động và <strong>trích dẫn nguyên văn</strong> điều khoản liên quan.</p>
+              </div>
+              <button onclick="markAllDecreesRead()" class="px-4 py-2 rounded-full bg-sage-100 hover:bg-sage-200 text-sage-800 text-xs font-bold transition self-start">
+                ✓ Đánh dấu đã đọc tất cả
+              </button>
+            </div>
+
+            <div id="decreesListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Render động -->
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 5: KIỂM SOÁT DOANH THU & TÍNH THUẾ TỰ ĐỘNG                  -->
+        <!-- =============================================================== -->
+        <section id="tab-revenue" class="tab-content hidden space-y-6">
+          <!-- Header & Import Excel -->
+          <div class="bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-bold">Quản trị tài chính & Thuế hộ kinh doanh</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-sage-900 mt-1.5">Kiểm Soát Doanh Thu & Dự Tính Thuế Phải Nộp</h2>
+                <p class="text-sm text-sage-600">Tự động tính thuế GTGT & TNCN theo <strong>Thông tư 40/2021/TT-BTC</strong> dựa trên ngành nghề của quán.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button onclick="downloadSampleCSV()" class="px-4 py-2.5 rounded-full bg-beige-100 hover:bg-beige-200 text-sage-800 text-xs font-bold transition">
+                  📥 Tải file Excel/CSV mẫu
+                </button>
+                <label class="px-4 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold transition cursor-pointer shadow-xs">
+                  📊 Nhập từ Excel / CSV
+                  <input type="file" accept=".csv,.txt" class="hidden" onchange="handleCSVImport(event)" />
+                </label>
+              </div>
+            </div>
+
+            <!-- 4 Thẻ chỉ số tài chính tổng hợp -->
+            <div id="financeSummaryCards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+              <!-- Render động -->
+            </div>
+          </div>
+
+          <!-- Khu vực 3 Biểu đồ trực quan -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Biểu đồ 1: Biểu đồ đường tăng trưởng doanh thu theo tháng -->
+            <div class="lg:col-span-7 bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-bold text-sage-900">📈 Biểu Đồ Tăng Trưởng Doanh Thu Theo Tháng</h3>
+                  <p class="text-xs text-sage-500">Đường xu hướng doanh thu & lợi nhuận ròng 6 tháng gần nhất (Đơn vị: Triệu VNĐ)</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">+18.4% tăng trưởng</span>
+              </div>
+              <div class="relative h-64 w-full">
+                <canvas id="monthlyLineChart"></canvas>
+              </div>
+            </div>
+
+            <!-- Biểu đồ 2: Biểu đồ cột doanh thu theo mặt hàng -->
+            <div class="lg:col-span-5 bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+              <div class="mb-4">
+                <h3 class="text-base font-bold text-sage-900">📊 Doanh Thu Theo Mặt Hàng</h3>
+                <p class="text-xs text-sage-500">Tổng đóng góp doanh thu của từng nhóm sản phẩm/dịch vụ</p>
+              </div>
+              <div class="relative h-64 w-full">
+                <canvas id="productBarChart"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- Biểu đồ 3: Doanh thu theo mặt hàng qua từng tháng (Dành cho quán ít mặt hàng kiểm soát món bán chạy) -->
+          <div class="bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-beige-200 text-sage-800 text-[11px] font-bold">Tối ưu menu tinh gọn</span>
+                <h3 class="text-base font-bold text-sage-900 mt-1">🥤 Biểu Đồ Doanh Thu Từng Mặt Hàng Theo Tháng</h3>
+                <p class="text-xs text-sage-500">Giúp quán ít mặt hàng dễ dàng theo dõi món chủ lực đang tăng trưởng hay chững lại qua từng tháng</p>
+              </div>
+              <div id="bestSellerTag" class="px-3.5 py-1.5 rounded-full bg-sage-100 text-sage-800 text-xs font-bold">
+                🏆 Bán chạy nhất: Cà phê muối & Cold Brew
+              </div>
+            </div>
+            <div class="relative h-72 w-full">
+              <canvas id="productMonthlyChart"></canvas>
+            </div>
+          </div>
+
+          <!-- Bảng kê doanh thu & Thuế dự kiến từng tháng + Form nhập nhanh -->
+          <div class="bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-sage-900">🧾 Bảng Kê Doanh Thu, Chi Phí & Thuế Dự Kiến Hàng Tháng</h3>
+                <p id="taxRateExplanation" class="text-xs text-sage-500">Áp dụng tỷ lệ thuế ngành F&B (Dịch vụ ăn uống): 3% Thuế GTGT + 1.5% Thuế TNCN = 4.5% doanh thu (nếu doanh thu năm trên 100 triệu đồng).</p>
+              </div>
+            </div>
+
+            <!-- Form thêm dữ liệu tháng mới nhanh -->
+            <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-beige-50 border border-beige-200 mb-4">
+              <input type="text" id="newMonthName" placeholder="Tên tháng (vd: Tháng 7)" class="px-3.5 py-2 rounded-full bg-white border border-sage-200 text-xs" />
+              <input type="number" id="newMonthRev" placeholder="Doanh thu (triệu đ)" class="px-3.5 py-2 rounded-full bg-white border border-sage-200 text-xs" />
+              <input type="number" id="newMonthCost" placeholder="Chi phí vận hành (triệu đ)" class="px-3.5 py-2 rounded-full bg-white border border-sage-200 text-xs" />
+              <button onclick="addMonthlyRevenueRow()" class="px-4 py-2 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold transition">
+                + Thêm vào bảng
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-beige-200 text-xs font-bold text-sage-600 bg-beige-50/70">
+                    <th class="py-3 px-4 rounded-tl-2xl">Tháng</th>
+                    <th class="py-3 px-4">Doanh thu</th>
+                    <th class="py-3 px-4">Chi phí</th>
+                    <th class="py-3 px-4">Thuế GTGT dự kiến</th>
+                    <th class="py-3 px-4">Thuế TNCN dự kiến</th>
+                    <th class="py-3 px-4">Tổng thuế nộp</th>
+                    <th class="py-3 px-4 rounded-tr-2xl">Lợi nhuận sau thuế</th>
+                  </tr>
+                </thead>
+                <tbody id="revenueTableBody" class="text-xs sm:text-sm divide-y divide-beige-200">
+                  <!-- Render động -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 6: KẾT NỐI CHUYÊN GIA PHÁP LÝ & TÀI CHÍNH (TRẢ PHÍ)         -->
+        <!-- =============================================================== -->
+        <section id="tab-experts" class="tab-content hidden space-y-6">
+          <div class="bg-gradient-to-r from-sage-100 via-beige-100 to-sage-100 rounded-3xl p-6 sm:p-7 border border-sage-200">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div>
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-xs font-bold">⭐ Dịch vụ Tư vấn Chuyên sâu 1-1</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-sage-900 mt-2">Kết Nối Luật Sư & Chuyên Gia Tài Chính F&B</h2>
+                <p class="text-sm text-sage-700 mt-1 max-w-2xl">Khi gặp vướng mắc phức tạp về thẩm duyệt PCCC, thanh tra thuế, tranh chấp mặt bằng hoặc nhượng quyền — đặt lịch trao đổi trực tiếp 1-1 cùng chuyên gia thực chiến.</p>
+              </div>
+              <div class="bg-white/90 px-4 py-3 rounded-2xl border border-sage-200 text-xs text-sage-700 shrink-0">
+                <div class="font-bold text-sage-900">🛡️ Cam kết Khai Lộ Pro</div>
+                <div>Hoàn tiền 100% nếu không giải quyết được vấn đề</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Danh sách chuyên gia -->
+          <div id="expertsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Render động -->
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 7: DIỄN ĐÀN "CÙNG KINH DOANH"                               -->
+        <!-- =============================================================== -->
+        <section id="tab-forum" class="tab-content hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Cột trái (8 cols): Luồng bài viết & Tạo câu hỏi mới -->
+            <div class="lg:col-span-8 space-y-5">
+              <!-- Box đăng bài viết / đặt câu hỏi -->
+              <div class="bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+                <h2 class="text-lg font-extrabold text-sage-900 mb-1">💬 Diễn Đàn Cùng Kinh Doanh</h2>
+                <p class="text-xs text-sage-500 mb-4">Chia sẻ câu chuyện khởi nghiệp, mẹo đàm phán mặt bằng hoặc đặt câu hỏi pháp lý cho cộng đồng & chuyên gia.</p>
+
+                <div class="space-y-3">
+                  <div class="flex flex-wrap gap-2">
+                    <select id="forumPostCategory" class="px-3.5 py-2 rounded-full bg-beige-100 text-xs font-bold text-sage-800 border border-beige-300 focus:outline-none">
+                      <option value="Hỏi đáp Pháp lý">⚖️ Hỏi đáp Pháp lý</option>
+                      <option value="Kinh nghiệm Mở quán">☕ Kinh nghiệm Mở quán</option>
+                      <option value="Thuế & Kế toán">🧾 Thuế & Kế toán</option>
+                      <option value="Mặt bằng & PCCC">🏢 Mặt bằng & PCCC</option>
+                    </select>
+                    <input type="text" id="forumPostTitle" placeholder="Tiêu đề câu hỏi hoặc chủ đề chia sẻ của bạn..." class="flex-1 min-w-[220px] px-4 py-2 rounded-full bg-beige-50 border border-sage-200 text-xs sm:text-sm focus:outline-none focus:border-sage-500" />
+                  </div>
+
+                  <textarea id="forumPostContent" rows="3" placeholder="Mô tả chi tiết tình huống của quán bạn (diện tích, loại hình, vướng mắc đang gặp phải)..." class="w-full p-4 rounded-2xl bg-beige-50 border border-sage-200 text-xs sm:text-sm focus:outline-none focus:border-sage-500"></textarea>
+
+                  <!-- Tùy chọn trả phí 99k mời chuyên gia giải đáp -->
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-amber-50 to-beige-100 border border-amber-200">
+                    <label class="flex items-start sm:items-center gap-2.5 cursor-pointer">
+                      <input type="checkbox" id="forumExpertBoostCheckbox" class="mt-0.5 sm:mt-0 w-4 h-4 accent-amber-600 rounded" />
+                      <div>
+                        <div class="text-xs font-extrabold text-amber-900">⚡ Mời Chuyên Gia Khai Lộ giải đáp chi tiết dưới bình luận (99.000đ/lượt)</div>
+                        <div class="text-[11px] text-amber-700">Luật sư & Chuyên gia thuế phản hồi chuẩn xác trong vòng 15 phút kèm căn cứ luật.</div>
+                      </div>
+                    </label>
+
+                    <button onclick="submitForumPost()" class="px-5 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold transition shadow-xs shrink-0">
+                      Đăng bài viết
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Danh sách bài viết diễn đàn -->
+              <div id="forumPostsContainer" class="space-y-4">
+                <!-- Render động -->
+              </div>
+            </div>
+
+            <!-- Cột phải (4 cols): Quy tắc cộng đồng & Chủ đề nóng -->
+            <div class="lg:col-span-4 space-y-5">
+              <div class="bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs">
+                <h3 class="text-base font-bold text-sage-900 mb-3">🔥 Chủ Đề Được Quan Tâm</h3>
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1.5 rounded-full bg-sage-100 text-sage-800 text-xs font-semibold">#ThuếHộKinhDoanh2026</span>
+                  <span class="px-3 py-1.5 rounded-full bg-beige-100 text-sage-800 text-xs font-semibold">#HợpĐồngThuêNhà</span>
+                  <span class="px-3 py-1.5 rounded-full bg-sage-100 text-sage-800 text-xs font-semibold">#GiấyPhépVSATTP</span>
+                  <span class="px-3 py-1.5 rounded-full bg-beige-100 text-sage-800 text-xs font-semibold">#PCCCQuánCafe</span>
+                  <span class="px-3 py-1.5 rounded-full bg-sage-100 text-sage-800 text-xs font-semibold">#HóaĐơnMáyTínhTiền</span>
+                </div>
+              </div>
+
+              <div class="bg-gradient-to-br from-sage-500 to-sage-700 text-white rounded-3xl p-6 shadow-sm">
+                <div class="text-xs font-bold uppercase tracking-wider text-sage-200 mb-1">Gói Hỏi Nhanh 99k</div>
+                <h3 class="text-lg font-extrabold mb-2">Cần câu trả lời chắc chắn từ Luật sư?</h3>
+                <p class="text-xs text-sage-100 leading-relaxed mb-4">Chỉ với 99.000đ/lượt hỏi trên diễn đàn, câu hỏi của bạn được gắn huy hiệu ưu tiên và nhận phân tích điều khoản luật chi tiết từ chuyên gia Khai Lộ.</p>
+                <button onclick="document.getElementById('forumExpertBoostCheckbox').checked = true; document.getElementById('forumPostTitle').focus();" class="w-full py-2.5 rounded-full bg-white text-sage-800 font-bold text-xs hover:bg-beige-100 transition">
+                  Thử đặt câu hỏi có Chuyên gia ngay
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Footer sứ mệnh cuối mỗi trang -->
+      <footer class="mt-auto py-4 px-6 border-t border-sage-200/70 bg-white/70 text-center text-xs sm:text-sm font-semibold text-sage-700">
+        🌿 Khai Lộ — "Đơn giản hóa pháp luật - khai mở con đường kinh doanh"
+      </footer>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: ĐĂNG NHẬP BẰNG GOOGLE HOẶC SỐ ĐIỆN THOẠI + OTP               -->
+  <!-- ===================================================================== -->
+  <div id="authModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sage-900/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-sage-200 relative">
+      <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-beige-100 hover:bg-beige-200 text-sage-700 flex items-center justify-center text-sm font-bold">✕</button>
+
+      <div class="flex items-center gap-2.5 mb-4">
+        <div class="w-10 h-10 rounded-2xl bg-sage-400 text-white flex items-center justify-center font-extrabold">KL</div>
+        <div>
+          <h3 class="text-lg font-extrabold text-sage-900">Đăng nhập Khai Lộ</h3>
+          <p class="text-xs text-sage-500">Đồng bộ hồ sơ pháp lý & dữ liệu doanh thu cửa hàng</p>
+        </div>
+      </div>
+
+      <!-- Nút đăng nhập Google -->
+      <button onclick="loginWithGoogle()" class="w-full py-3 px-4 rounded-full bg-white hover:bg-beige-50 border border-sage-300 text-sage-900 text-sm font-bold flex items-center justify-center gap-3 transition shadow-xs mb-4">
+        <svg class="w-5 h-5" viewBox="0 0 24 24">
+          <path fill="#EA4335" d="M12 5c1.6 0 3 .6 4.1 1.6l3.1-3.1C17.3 1.7 14.8 1 12 1 7.4 1 3.5 3.6 1.6 7.4l3.7 2.8C6.2 7.2 8.9 5 12 5z"/>
+          <path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.8-2.4 3.6l3.7 2.9c2.2-2 3.7-5 3.7-8.7z"/>
+          <path fill="#FBBC05" d="M5.3 14.8c-.2-.7-.4-1.5-.4-2.3s.2-1.6.4-2.3L1.6 7.4C.6 9.4 0 11.6 0 14s.6 4.6 1.6 6.6l3.7-2.8z"/>
+          <path fill="#34A853" d="M12 23c3.2 0 6-1.1 8-3l-3.7-2.9c-1.1.7-2.5 1.2-4.3 1.2-3.1 0-5.8-2.1-6.7-5l-3.7 2.8C3.5 20.4 7.4 23 12 23z"/>
+        </svg>
+        <span>Tiếp tục với tài khoản Google</span>
+      </button>
+
+      <div class="relative flex py-2 items-center mb-4">
+        <div class="flex-grow border-t border-beige-200"></div>
+        <span class="flex-shrink mx-3 text-xs text-sage-400 font-semibold">hoặc xác thực qua Số điện thoại</span>
+        <div class="flex-grow border-t border-beige-200"></div>
+      </div>
+
+      <!-- Bước 1: Nhập SĐT -->
+      <div id="phoneStep1" class="space-y-3">
+        <label class="block text-xs font-bold text-sage-800">Số điện thoại chủ quán</label>
+        <div class="flex gap-2">
+          <span class="px-3.5 py-2.5 rounded-2xl bg-beige-100 border border-beige-300 text-sm font-bold text-sage-700">+84</span>
+          <input type="tel" id="phoneInput" placeholder="0912 345 678" class="flex-1 px-4 py-2.5 rounded-2xl bg-beige-50 border border-sage-200 text-sm focus:outline-none focus:border-sage-500" />
+        </div>
+        <button onclick="sendOTPCode()" class="w-full py-3 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-sm font-bold transition shadow-xs">
+          Gửi mã xác thực OTP
+        </button>
+      </div>
+
+      <!-- Bước 2: Nhập mã OTP 6 số -->
+      <div id="phoneStep2" class="hidden space-y-3">
+        <div class="p-3 rounded-2xl bg-sage-50 border border-sage-200 text-xs text-sage-700">
+          Mã OTP 6 số đã được gửi tới <strong id="displayPhoneNumber">0912345678</strong> (Mã mẫu: <strong class="text-sage-900">123456</strong>)
+        </div>
+        <input type="text" id="otpInput" maxlength="6" placeholder="Nhập 6 số OTP (vd: 123456)" class="w-full px-4 py-3 rounded-2xl bg-beige-50 border border-sage-300 text-center tracking-[0.4em] font-extrabold text-base focus:outline-none focus:border-sage-500" />
+        <div class="flex gap-2">
+          <button onclick="resetPhoneStep()" class="px-4 py-2.5 rounded-full bg-beige-100 text-sage-700 text-xs font-bold">Đổi SĐT</button>
+          <button onclick="verifyOTPCode()" class="flex-1 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-sm font-bold transition">
+            Xác nhận đăng nhập
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: XEM NGUYÊN VĂN NGHỊ ĐỊNH / CHI TIẾT HỒ SƠ                    -->
+  <!-- ===================================================================== -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sage-900/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[86vh] flex flex-col shadow-2xl border border-sage-200 overflow-hidden">
+      <div class="px-6 py-4 bg-sage-50 border-b border-sage-200 flex items-center justify-between">
+        <div>
+          <span id="detailModalBadge" class="px-2.5 py-0.5 rounded-full bg-sage-200 text-sage-900 text-[11px] font-bold">Văn bản pháp luật</span>
+          <h3 id="detailModalTitle" class="text-base sm:text-lg font-extrabold text-sage-900 mt-1">Tiêu đề văn bản</h3>
+        </div>
+        <button onclick="closeDetailModal()" class="w-8 h-8 rounded-full bg-white hover:bg-beige-200 text-sage-700 flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div id="detailModalBody" class="p-6 overflow-y-auto text-sm leading-relaxed text-sage-800 space-y-4">
+        <!-- Nội dung nguyên văn -->
+      </div>
+      <div class="px-6 py-3.5 bg-beige-50 border-t border-beige-200 flex items-center justify-between">
+        <span class="text-xs text-sage-600">Nguồn: Cổng Thông Tin Điện Tử Chính Phủ & Bộ Tài Chính</span>
+        <button onclick="closeDetailModal()" class="px-5 py-2 rounded-full bg-sage-500 text-white text-xs font-bold hover:bg-sage-600">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: ĐẶT LỊCH & THANH TOÁN CHUYÊN GIA / GÓI 99K                   -->
+  <!-- ===================================================================== -->
+  <div id="paymentModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-sage-900/40 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-sage-200 relative">
+      <button onclick="closePaymentModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-beige-100 text-sage-700 flex items-center justify-center font-bold">✕</button>
+
+      <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Thanh toán dịch vụ tư vấn</span>
+      <h3 id="payServiceTitle" class="text-lg font-extrabold text-sage-900 mt-2">Tư vấn 1-1 cùng Luật sư</h3>
+      <p id="payServiceDesc" class="text-xs text-sage-600 mt-1">Phiên trao đổi trực tuyến 30 phút & rà soát hồ sơ pháp lý</p>
+
+      <div class="my-4 p-4 rounded-2xl bg-beige-100 border border-beige-300 flex items-center justify-between">
+        <span class="text-xs font-bold text-sage-700">Tổng phí thanh toán:</span>
+        <span id="payServiceAmount" class="text-xl font-extrabold text-sage-900">299.000đ</span>
+      </div>
+
+      <!-- Khung giả lập QR chuyển khoản -->
+      <div class="p-4 rounded-2xl bg-sage-50 border border-sage-200 text-center mb-4">
+        <div class="w-32 h-32 mx-auto bg-white p-2 rounded-2xl border border-sage-300 flex items-center justify-center mb-2">
+          <!-- SVG QR Code minh họa -->
+          <svg class="w-full h-full text-sage-900" viewBox="0 0 100 100" fill="currentColor">
+            <rect x="10" y="10" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="17" y="17" width="11" height="11"/>
+            <rect x="65" y="10" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="72" y="17" width="11" height="11"/>
+            <rect x="10" y="65" width="25" height="25" rx="3" fill="none" stroke="currentColor" stroke-width="5"/>
+            <rect x="17" y="72" width="11" height="11"/>
+            <rect x="45" y="12" width="8" height="8"/><rect x="45" y="28" width="8" height="14"/>
+            <rect x="12" y="45" width="14" height="8"/><rect x="34" y="45" width="22" height="8"/>
+            <rect x="65" y="45" width="10" height="10"/><rect x="80" y="50" width="10" height="18"/>
+            <rect x="45" y="65" width="12" height="12"/><rect x="65" y="75" width="22" height="12"/>
+          </svg>
+        </div>
+        <p class="text-xs font-semibold text-sage-800">Quét mã VietQR hoặc bấm xác nhận bên dưới</p>
+        <p class="text-[11px] text-sage-500">Nội dung: KHAILO TUVAN</p>
+      </div>
+
+      <button onclick="confirmPaymentSuccess()" class="w-full py-3 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-sm font-bold transition shadow-sm">
+        ✓ Xác nhận đã thanh toán
+      </button>
+    </div>
+  </div>
+
+  <!-- Vùng ẩn dùng để xuất PDF / In ấn sạch -->
+  <div id="printArea" class="hidden"></div>
+
+  <!-- Toast thông báo nổi góc dưới -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC TOÀN DIỆN                                            -->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. TRẠNG THÁI HỆ THỐNG (STATE)
+    // =========================================================================
+    const appState = {
+      user: null,
+      sidebarCollapsed: false,
+      currentTab: 'dashboard',
+      storeProfile: {
+        name: 'Tiệm Cà Phê Mộc Miên',
+        categoryGroup: 'Nhóm F&B',
+        product: 'Cà phê',
+        businessModel: 'Mô hình kết hợp (Hybrid)',
+        customerSegment: 'Dân văn phòng',
+        positioning: 'Phổ thông (Tầm trung)',
+        experience: 'Làm việc & Học tập (Work-friendly)',
+        area: 'Từ 30m² - 100m²',
+        legalForm: 'Hộ kinh doanh cá thể',
+        premises: 'Thuê mặt bằng nhà phố/ki-ốt',
+        followupAnswer: 'Chỉ pha chế đồ uống & bánh ngọt đóng gói sẵn',
+      },
+      checklist: [
+        {
+          id: 'dkkd',
+          title: 'Giấy chứng nhận đăng ký Hộ kinh doanh',
+          desc: 'Đăng ký tại UBND Quận/Huyện nơi đặt địa điểm quán (xử lý trong 3 ngày làm việc).',
+          required: true,
+          completed: true,
+        },
+        {
+          id: 'tax_init',
+          title: 'Kê khai thuế ban đầu & Đăng ký hóa đơn điện tử',
+          desc: 'Nộp tờ khai mẫu 01/CNKD tại Chi cục Thuế quản lý trực tiếp trong 10 ngày sau khi có ĐKKD.',
+          required: true,
+          completed: true,
+        },
+        {
+          id: 'vsattp',
+          title: 'Giấy chứng nhận cơ sở đủ điều kiện An toàn thực phẩm (VSATTP)',
+          desc: 'Bắt buộc đối với quán có pha chế, chế biến đồ ăn/thức uống phục vụ tại chỗ.',
+          required: true,
+          completed: false,
+        },
+        {
+          id: 'pccc',
+          title: 'Biên bản kiểm tra an toàn PCCC & Nội quy tiêu lệnh',
+          desc: 'Trang bị bình chữa cháy xách tay, đèn exit và hồ sơ quản lý PCCC cơ sở.',
+          required: true,
+          completed: false,
+        },
+        {
+          id: 'signboard',
+          title: 'Thông báo nội dung biển hiệu quảng cáo',
+          desc: 'Đảm bảo biển hiệu ghi đúng tên Hộ kinh doanh, địa chỉ và diện tích không vượt quy định.',
+          required: false,
+          completed: false,
+        },
+      ],
+      savedDocs: [
+        {
+          id: 'doc1',
+          title: 'Giấy đề nghị đăng ký Hộ kinh doanh - Mộc Miên',
+          type: 'Đăng ký kinh doanh',
+          status: 'completed',
+          updatedAt: '01/12/2026',
+          content: 'CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM\nĐộc lập - Tự do - Hạnh phúc\n\nGIẤY ĐỀ NGHỊ ĐĂNG KÝ HỘ KINH DOANH\nTên hộ kinh doanh: TIỆM CÀ PHÊ MỘC MIÊN\nNgành nghề: Dịch vụ phục vụ đồ uống (Cà phê, trà)\nĐịa điểm: Số 28 Nguyễn Văn Lộc, Hà Đông, Hà Nội.',
+        },
+        {
+          id: 'doc2',
+          title: 'Hợp đồng thuê mặt bằng kinh doanh (Bản rà soát)',
+          type: 'Hợp đồng mặt bằng',
+          status: 'revision',
+          updatedAt: '02/12/2026',
+          content: 'HỢP ĐỒNG THUÊ MẶT BẰNG KINH DOANH\nCần đàm phán sửa lại Điều 4 (Mức phạt vi phạm 25% -> 8%) và Điều 6 (Hoàn trả tiền đặt cọc khi bất khả kháng).',
+        },
+        {
+          id: 'doc3',
+          title: 'Đơn đề nghị cấp Giấy chứng nhận cơ sở đủ điều kiện VSATTP',
+          type: 'Giấy phép chuyên ngành',
+          status: 'missing',
+          updatedAt: 'Chưa nộp',
+          content: 'Hồ sơ gồm: Đơn đề nghị cấp GCN, Bản thuyết minh cơ sở vật chất, Giấy khám sức khỏe & Xác nhận tập huấn kiến thức ATTP của chủ quán và nhân viên.',
+        },
+      ],
+      decrees: [
+        {
+          id: 'dec1',
+          code: 'Nghị định 70/2025/NĐ-CP',
+          date: 'Hiệu lực 2025 - 2026',
+          tag: 'Hóa đơn điện tử',
+          isNew: true,
+          title: 'Sửa đổi Nghị định 123/2020/NĐ-CP về Hóa đơn điện tử khởi tạo từ máy tính tiền',
+          impact: 'Các quán ăn, cà phê, bán lẻ trực tiếp tới người tiêu dùng thuộc diện nộp thuế kê khai bắt buộc sử dụng hóa đơn điện tử có mã khởi tạo từ máy tính tiền kết nối dữ liệu với cơ quan thuế.',
+          fullText: `TRÍCH NGUYÊN VĂN NGHỊ ĐỊNH 70/2025/NĐ-CP (Sửa đổi, bổ sung một số điều của Nghị định 123/2020/NĐ-CP):\n\n"Điều 11. Hóa đơn điện tử khởi tạo từ máy tính tiền\n1. Hộ kinh doanh, cá nhân kinh doanh nộp thuế theo phương pháp kê khai có hoạt động cung cấp hàng hóa, dịch vụ trực tiếp đến người tiêu dùng theo mô hình kinh doanh (trung tâm thương mại; siêu thị; bán lẻ hàng tiêu dùng; ăn uống; nhà hàng; khách sạn; dịch vụ vui chơi, giải trí và các dịch vụ khác) sử dụng hóa đơn điện tử khởi tạo từ máy tính tiền có kết nối chuyển dữ liệu điện tử với cơ quan thuế.\n2. Nội dung hóa đơn điện tử khởi tạo từ máy tính tiền bao gồm: Tên, địa chỉ, mã số thuế người bán; thông tin người mua (nếu người mua yêu cầu); tên hàng hóa, dịch vụ, đơn giá, số lượng, giá thanh toán; thời điểm lập hóa đơn; mã của cơ quan thuế."`,
+        },
+        {
+          id: 'dec2',
+          code: 'Thông tư 40/2021/TT-BTC',
+          date: 'Đang áp dụng',
+          tag: 'Thuế Hộ kinh doanh',
+          isNew: true,
+          title: 'Hướng dẫn thuế GTGT, thuế TNCN và quản lý thuế đối với hộ kinh doanh, cá nhân kinh doanh',
+          impact: 'Quy định rõ ngưỡng doanh thu 100 triệu đồng/năm được miễn thuế và bảng tỷ lệ % tính thuế GTGT, TNCN theo từng nhóm ngành F&B, bán lẻ, dịch vụ.',
+          fullText: `TRÍCH NGUYÊN VĂN THÔNG TƯ 40/2021/TT-BTC:\n\n"Điều 4. Nguyên tắc tính thuế\n2. Hộ kinh doanh, cá nhân kinh doanh có doanh thu từ hoạt động sản xuất, kinh doanh trong năm dương lịch từ 100 triệu đồng trở xuống thì thuộc trường hợp không phải nộp thuế GTGT và không phải nộp thuế TNCN theo quy định pháp luật về thuế GTGT và thuế TNCN.\n\nPhụ lục I - Danh mục ngành nghề tính thuế GTGT, thuế TNCN theo tỷ lệ % trên doanh thu:\n- Phân phối, cung cấp hàng hóa (bán lẻ mang đi đóng gói sẵn): Thuế GTGT 1%, Thuế TNCN 0,5%.\n- Dịch vụ, xây dựng không bao thầu nguyên vật liệu (Spa, Gym, Net, Photobooth): Thuế GTGT 5%, Thuế TNCN 2%.\n- Sản xuất, vận tải, dịch vụ có gắn với hàng hóa (Quán ăn, Cà phê, Trà sữa pha chế): Thuế GTGT 3%, Thuế TNCN 1,5%."`,
+        },
+        {
+          id: 'dec3',
+          code: 'Nghị định 50/2024/NĐ-CP',
+          date: 'Cập nhật PCCC',
+          tag: 'An toàn PCCC',
+          isNew: true,
+          title: 'Quy định điều kiện an toàn về phòng cháy và chữa cháy đối với cơ sở kinh doanh dịch vụ',
+          impact: 'Quán cà phê, nhà hàng, spa, phòng tập dưới 300m² cần lập hồ sơ quản lý PCCC cơ sở, bố trí lối thoát nạn thông thoáng và trang bị bình chữa cháy đạt kiểm định.',
+          fullText: `TRÍCH NGUYÊN VĂN NGHỊ ĐỊNH 50/2024/NĐ-CP:\n\n"Điều 5. Điều kiện an toàn về phòng cháy và chữa cháy đối với cơ sở\n1. Có nội quy, biển cấm, biển báo, sơ đồ hoặc biển chỉ dẫn về phòng cháy và chữa cháy, thoát nạn phù hợp với quy chuẩn, tiêu chuẩn về phòng cháy và chữa cháy.\n2. Hệ thống điện, chống sét, chống tĩnh điện, thiết bị sử dụng điện, sinh lửa, sinh nhiệt, việc sử dụng nguồn lửa, nguồn nhiệt phải bảo đảm an toàn về phòng cháy và chữa cháy.\n3. Có quy trình kỹ thuật an toàn về phòng cháy và chữa cháy phù hợp với điều kiện sản xuất, kinh doanh, dịch vụ.\n4. Có lực lượng phòng cháy và chữa cháy cơ sở được huấn luyện nghiệp vụ phòng cháy và chữa cháy và tổ chức sẵn sàng chữa cháy đáp ứng yêu cầu chữa cháy tại chỗ."`,
+        },
+        {
+          id: 'dec4',
+          code: 'Nghị định 155/2018/NĐ-CP',
+          date: 'Luật ATTP',
+          tag: 'Vệ sinh ATTP',
+          isNew: false,
+          title: 'Quy định về điều kiện đầu tư kinh doanh thuộc phạm vi quản lý của Bộ Y tế (Cơ sở dịch vụ ăn uống)',
+          impact: 'Đơn giản hóa thủ tục khám sức khỏe và tập huấn kiến thức ATTP: Chủ cơ sở tự xác nhận danh sách nhân viên đã tập huấn kiến thức an toàn thực phẩm.',
+          fullText: `TRÍCH NGUYÊN VĂN NGHỊ ĐỊNH 155/2018/NĐ-CP:\n\n"Điều 12. Điều kiện bảo đảm an toàn thực phẩm đối với cơ sở kinh doanh dịch vụ ăn uống\n1. Thực hiện quy định tại các Điều 28, 29 và 30 của Luật an toàn thực phẩm.\n2. Người trực tiếp chế biến thức ăn phải được tập huấn kiến thức an toàn thực phẩm và được chủ cơ sở xác nhận và không bị mắc các bệnh tả, lỵ, thương hàn, viêm gan A, E, viêm da nhiễm trùng, lao phổi, tiêu chảy cấp khi đang sản xuất, kinh doanh thực phẩm."`,
+        },
+      ],
+      monthlyFinance: [
+        { month: 'Tháng 1', revenue: 68, cost: 42 },
+        { month: 'Tháng 2', revenue: 74, cost: 45 },
+        { month: 'Tháng 3', revenue: 82, cost: 48 },
+        { month: 'Tháng 4', revenue: 91, cost: 52 },
+        { month: 'Tháng 5', revenue: 105, cost: 58 },
+        { month: 'Tháng 6', revenue: 118, cost: 63 },
+      ],
+      productPerformance: [
+        { name: 'Cà phê Muối & Đặc sản', monthly: [26, 29, 33, 37, 44, 50] },
+        { name: 'Trà Trái Cây Nhiệt Đới', monthly: [20, 22, 24, 27, 31, 35] },
+        { name: 'Bánh Ngọt Tươi Kèm Trà', monthly: [14, 15, 16, 18, 20, 22] },
+        { name: 'Cà phê Đóng Chai Mang Đi', monthly: [8, 8, 9, 9, 10, 11] },
+      ],
+      experts: [
+        {
+          id: 'exp1',
+          name: 'LS. Trần Hoàng Nam',
+          role: 'Luật sư Doanh nghiệp & Hợp đồng Thương mại',
+          exp: '12 năm kinh nghiệm',
+          specialty: 'Rà soát hợp đồng thuê mặt bằng, nhượng quyền F&B, xử lý tranh chấp cọc',
+          fee: '299.000đ / 30 phút',
+          feeNum: 299000,
+          rating: 4.9,
+          reviewCount: 84,
+          reviews: [
+            { user: 'Chị Lan Anh (Tiệm Trà Chanh Phố Cổ)', rating: 5, comment: 'Nhờ Luật sư Nam soi giúp điều khoản tăng giá thuê nhà mỗi năm mà mình tiết kiệm được gần 40 triệu tiền cọc oan!' },
+            { user: 'Anh Minh Quân (Khu tổ hợp Billiards)', rating: 5, comment: 'Tư vấn cực kỳ dễ hiểu, không dùng từ ngữ hàn lâm khó nhớ, giải quyết dứt điểm trong 1 buổi.' },
+          ],
+        },
+        {
+          id: 'exp2',
+          name: 'Chuyên gia Lê Thu Hà',
+          role: 'Chuyên gia Thuế & Kế toán Hộ Kinh Doanh',
+          exp: '10 năm kinh nghiệm',
+          specialty: 'Tối ưu thuế khoán/kê khai, triển khai hóa đơn điện tử máy tính tiền',
+          fee: '249.000đ / 30 phút',
+          feeNum: 249000,
+          rating: 4.9,
+          reviewCount: 112,
+          reviews: [
+            { user: 'Bạn Hoàng Yến (Tiệm Bánh Tiramisu)', rating: 5, comment: 'Mình mới mở quán lần đầu rất sợ làm việc với thuế. Chị Hà hướng dẫn từng bước đăng ký mã số thuế online trong 15 phút.' },
+          ],
+        },
+        {
+          id: 'exp3',
+          name: 'KS. Phạm Quốc Bảo',
+          role: 'Chuyên gia Tư vấn PCCC & Giấy phép VSATTP',
+          exp: '9 năm kinh nghiệm',
+          specialty: 'Thiết kế mặt bằng đạt chuẩn PCCC, thẩm duyệt hồ sơ VSATTP chuỗi quán ăn, Spa',
+          fee: '399.000đ / gói rà soát',
+          feeNum: 399000,
+          rating: 4.8,
+          reviewCount: 67,
+          reviews: [
+            { user: 'Anh Đức Thắng (Phòng Gym 250m²)', rating: 5, comment: 'Anh Bảo xem bản vẽ layout trước khi thi công nên lúc nghiệm thu PCCC thông qua ngay lần đầu!' },
+          ],
+        },
+      ],
+      forumPosts: [
+        {
+          id: 'post1',
+          author: 'Nguyễn Thảo Vy',
+          storeInfo: 'Chủ tiệm Trà Sữa 45m² • Hà Nội',
+          category: 'Mặt bằng & PCCC',
+          title: 'Thuê nhà phố 2 tầng mở quán trà sữa có bắt buộc phải xin thẩm duyệt PCCC phức tạp không ạ?',
+          content: 'Em mới thuê căn nhà phố 45m² x 2 tầng (tổng 90m²) ở quận Cầu Giấy. Chủ nhà bảo trước đây bán quần áo nên chưa có hồ sơ PCCC. Mọi người cho em hỏi quy mô này cần chuẩn bị những giấy tờ PCCC gì để không bị phạt khi khai trương ạ?',
+          time: '2 giờ trước',
+          likes: 24,
+          hasExpertBoost: true,
+          comments: [
+            {
+              author: 'Tuấn Kiệt (Cafe Rang Xay)',
+              isExpert: false,
+              text: 'Dưới 300m² thì thuộc diện quản lý PCCC cấp cơ sở thôi bạn ơi, mua bình chữa cháy có tem kiểm định + làm bảng nội quy tiêu lệnh là ổn áp.',
+            },
+            {
+              author: 'KS. Phạm Quốc Bảo — Chuyên gia Khai Lộ',
+              isExpert: true,
+              text: 'Chào Thảo Vy, với tổng diện tích 90m² (dưới 300m² và khối tích dưới 1.000m³), quán bạn KHÔNG thuộc diện phải thẩm duyệt thiết kế PCCC. Tuy nhiên theo Nghị định 50/2024/NĐ-CP, bạn cần: (1) Lập hồ sơ quản lý PCCC cơ sở tại Công an phường; (2) Trang bị tối thiểu 02 bình chữa cháy bột/CO2 có tem kiểm định; (3) Lắp đèn chỉ dẫn lối thoát nạn EXIT và không khóa cửa cuốn khi có khách bên trong.',
+            },
+          ],
+        },
+        {
+          id: 'post2',
+          author: 'Trần Gia Huy',
+          storeInfo: 'Mô hình Photobooth & Phụ kiện • TP.HCM',
+          category: 'Hỏi đáp Pháp lý',
+          title: 'Mở tiệm Photobooth tự động 24/7 thì đăng ký mã ngành kinh doanh nào cho chuẩn?',
+          content: 'Mình đang setup 4 buồng chụp ảnh tự động không nhân viên trực đêm. Khi đăng ký Hộ kinh doanh thì nên chọn mã ngành nhiếp ảnh hay dịch vụ vui chơi giải trí? Có cần giấy phép an ninh trật tự không?',
+          time: '5 giờ trước',
+          likes: 18,
+          hasExpertBoost: false,
+          comments: [
+            {
+              author: 'Minh Thư (Studio Mini)',
+              isExpert: false,
+              text: 'Bạn đăng ký mã ngành 7420 (Hoạt động nhiếp ảnh) nhé, ngành này không thuộc danh mục kinh doanh có điều kiện về ANTT đâu.',
+            },
+          ],
+        },
+      ],
+      pendingPaymentCallback: null,
+    };
+
+    // =========================================================================
+    // 2. LUỒNG CHATBOT AI TƯ VẤN 8 CÂU HỎI + CÂU HỎI BỔ SUNG THÔNG MINH
+    // =========================================================================
+    const chatQuestions = [
+      {
+        key: 'storeName',
+        question: 'Chào bạn! Mình là **Khai Lộ AI** — trợ lý pháp lý đồng hành cùng bạn mở quán. Trước tiên, **tên quán dự kiến** của bạn là gì?',
+        type: 'text',
+        placeholder: 'Nhập tên quán (vd: Tiệm Cà Phê Nắng Mới)...',
+        quickChips: ['Tiệm Cà Phê Mộc Miên', 'Trà Sữa Lá Xanh', 'Bếp Nhà Bơ', 'Aura Spa & Relax'],
+      },
+      {
+        key: 'product',
+        question: 'Rất vui được đồng hành cùng **{storeName}**! Câu 1/8: Quán của bạn kinh doanh **sản phẩm hoặc dịch vụ chính** nào dưới đây?',
+        type: 'grouped',
+        groups: [
+          {
+            groupName: '🍽️ Nhóm F&B (Ẩm thực & Đồ uống)',
+            options: ['Cà phê', 'Trà sữa', 'Đồ ăn (Quán ăn/Nhà hàng)', 'Bánh ngọt/Tiệm bánh'],
+          },
+          {
+            groupName: '✨ Nhóm Dịch vụ & Giải trí',
+            options: ['Gym/Fitness', 'Spa/Làm đẹp', 'Quán Net/Gaming', 'Photobooth'],
+          },
+        ],
+      },
+      {
+        key: 'businessModel',
+        question: 'Câu 2/8: **{storeName}** sẽ vận hành theo **mô hình kiếm tiền (Business Model)** nào?',
+        type: 'chips',
+        options: ['Phục vụ tại chỗ (Dine-in)', 'Mang đi (Takeaway)', 'Giao hàng tận nơi (Delivery)', 'Mô hình kết hợp (Hybrid)'],
+      },
+      {
+        key: 'customerSegment',
+        question: 'Câu 3/8: **Khách hàng mục tiêu** chính mà quán hướng tới là ai?',
+        type: 'chips',
+        options: ['Học sinh - Sinh viên', 'Dân văn phòng', 'Gia đình & Trẻ em', 'Khách du lịch / Tự do'],
+      },
+      {
+        key: 'positioning',
+        question: 'Câu 4/8: Bạn định vị quán ở **phân khúc giá** nào?',
+        type: 'chips',
+        options: ['Bình dân (Giá rẻ)', 'Phổ thông (Tầm trung)', 'Cao cấp (Premium / Specialty)'],
+      },
+      {
+        key: 'experience',
+        question: 'Câu 5/8: Khách hàng đến với **{storeName}** chủ yếu để tìm kiếm **trải nghiệm gì**?',
+        type: 'chips',
+        options: ['Ăn uống nhanh gọn', 'Làm việc & Học tập (Work-friendly)', 'Giải trí & Check-in', 'Thư giãn & Chăm sóc sức khỏe'],
+      },
+      {
+        key: 'area',
+        question: 'Câu 6/8: **Diện tích mặt bằng dự kiến** của quán là bao nhiêu? *(Yếu tố quan trọng để xét điều kiện PCCC & VSATTP)*',
+        type: 'chips',
+        options: ['Dưới 30m²', 'Từ 30m² - 100m²', 'Trên 100m² - 300m²', 'Trên 300m²'],
+      },
+      {
+        key: 'legalForm',
+        question: 'Câu 7/8: Bạn dự kiến lựa chọn **hình thức đăng ký kinh doanh** nào?',
+        type: 'chips',
+        options: ['Hộ kinh doanh cá thể', 'Công ty TNHH 1 thành viên', 'Công ty TNHH 2 thành viên trở lên', 'Công ty Cổ phần'],
+      },
+      {
+        key: 'premises',
+        question: 'Câu 8/8: **Loại mặt bằng** bạn dự định sử dụng là gì?',
+        type: 'chips',
+        options: ['Thuê mặt bằng nhà phố/ki-ốt', 'Mặt bằng trong Trung tâm thương mại', 'Mặt bằng nhà riêng chính chủ', 'Xe đẩy / Quầy lưu động'],
+      },
+    ];
+
+    let currentChatStep = 0;
+    let followupQuestionObj = null;
+
+    function initChatbot() {
+      currentChatStep = 0;
+      followupQuestionObj = null;
+      const box = document.getElementById('chatMessages');
+      box.innerHTML = '';
+      renderCurrentChatQuestion();
+    }
+
+    function appendBotMessage(htmlText) {
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = 'flex items-start gap-3 max-w-2xl';
+      div.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-sage-500 text-white flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 shadow-xs">AI</div>
+        <div class="bg-white border border-sage-200/80 rounded-2xl rounded-tl-xs px-4 py-3 text-xs sm:text-sm text-sage-900 shadow-2xs leading-relaxed">
+          ${formatBoldMarkdown(htmlText)}
+        </div>
+      `;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function appendUserMessage(text) {
+      const box = document.getElementById('chatMessages');
+      const div = document.createElement('div');
+      div.className = 'flex items-start justify-end gap-3';
+      div.innerHTML = `
+        <div class="bg-sage-500 text-white rounded-2xl rounded-tr-xs px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-xs max-w-md">
+          ${escapeHtml(text)}
+        </div>
+      `;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderCurrentChatQuestion() {
+      const inputArea = document.getElementById('chatInputArea');
+      const totalSteps = 8;
+      const completedCount = Math.min(Math.max(currentChatStep - 1, 0), totalSteps);
+      document.getElementById('chatProgressBar').style.width = `${Math.max(10, (completedCount / totalSteps) * 100)}%`;
+      document.getElementById('chatProgressText').textContent = `${completedCount}/${totalSteps}`;
+
+      if (currentChatStep < chatQuestions.length) {
+        const q = chatQuestions[currentChatStep];
+        const renderedQ = q.question.replace('{storeName}', appState.storeProfile.name);
+        appendBotMessage(renderedQ);
+
+        if (q.type === 'text') {
+          inputArea.innerHTML = `
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap gap-1.5">
+                ${q.quickChips.map(c => `<button onclick="submitChatAnswer('${c}')" class="px-3 py-1.5 rounded-full bg-beige-100 hover:bg-sage-100 text-sage-800 text-xs font-semibold border border-beige-300 transition">${c}</button>`).join('')}
+              </div>
+              <form onsubmit="event.preventDefault(); const v = document.getElementById('chatTextField').value.trim(); if(v) submitChatAnswer(v);" class="flex gap-2">
+                <input id="chatTextField" type="text" placeholder="${q.placeholder}" class="flex-1 px-4 py-2.5 rounded-full bg-beige-50 border border-sage-300 text-sm focus:outline-none focus:border-sage-500" autofocus />
+                <button type="submit" class="px-5 py-2.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-sm font-bold transition shadow-xs">Tiếp tục →</button>
+              </form>
+            </div>
+          `;
+        } else if (q.type === 'grouped') {
+          inputArea.innerHTML = `
+            <div class="space-y-3">
+              ${q.groups.map(g => `
+                <div>
+                  <div class="text-[11px] font-bold text-sage-600 mb-1.5">${g.groupName}</div>
+                  <div class="flex flex-wrap gap-2">
+                    ${g.options.map(opt => `<button onclick="submitChatAnswer('${opt}', '${g.groupName}')" class="px-3.5 py-2 rounded-full bg-sage-50 hover:bg-sage-500 hover:text-white text-sage-800 text-xs font-semibold border border-sage-200 transition">${opt}</button>`).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (q.type === 'chips') {
+          inputArea.innerHTML = `
+            <div class="flex flex-wrap gap-2">
+              ${q.options.map(opt => `<button onclick="submitChatAnswer('${opt}')" class="px-4 py-2.5 rounded-full bg-sage-50 hover:bg-sage-500 hover:text-white text-sage-800 text-xs sm:text-sm font-semibold border border-sage-200 transition">${opt}</button>`).join('')}
+            </div>
+          `;
+        }
+      } else if (!followupQuestionObj) {
+        // Tạo câu hỏi bổ sung thông minh dựa trên Product & Area
+        const isFB = appState.storeProfile.categoryGroup.includes('F&B');
+        if (isFB) {
+          followupQuestionObj = {
+            question: `🔍 **Câu hỏi chuyên sâu cho mô hình ${appState.storeProfile.product} (${appState.storeProfile.area}):** Quán của bạn có **bếp nấu chế biến thực phẩm tươi sống tại chỗ** hay chỉ pha chế đồ uống/đồ ăn đóng gói sẵn?`,
+            options: [
+              'Có bếp nấu chế biến thực phẩm tươi sống tại chỗ',
+              'Chỉ pha chế đồ uống & dùng nguyên liệu đóng gói sẵn',
+              'Có phục vụ kèm đồ uống có cồn (bia/rượu nhẹ)',
+            ],
+          };
+        } else {
+          followupQuestionObj = {
+            question: `🔍 **Câu hỏi chuyên sâu cho mô hình ${appState.storeProfile.product} (${appState.storeProfile.area}):** Cơ sở của bạn có **hoạt động qua đêm (sau 22h)** hoặc sử dụng **thiết bị công suất lớn / mỹ phẩm chuyên dụng** không?`,
+            options: [
+              'Có hoạt động sau 22h / Kinh doanh 24/7',
+              'Sử dụng thiết bị điện công suất lớn / Hóa chất mỹ phẩm',
+              'Hoạt động giờ hành chính tiêu chuẩn (8h - 22h)',
+            ],
+          };
+        }
+        appendBotMessage(followupQuestionObj.question);
+        inputArea.innerHTML = `
+          <div class="flex flex-wrap gap-2">
+            ${followupQuestionObj.options.map(opt => `<button onclick="submitFollowupAnswer('${opt}')" class="px-4 py-2.5 rounded-full bg-amber-50 hover:bg-sage-500 hover:text-white text-sage-900 text-xs sm:text-sm font-semibold border border-amber-300 transition">${opt}</button>`).join('')}
+          </div>
+        `;
+      }
+    }
+
+    function submitChatAnswer(value, groupLabel = '') {
+      const q = chatQuestions[currentChatStep];
+      appendUserMessage(value);
+
+      if (q.key === 'storeName') appState.storeProfile.name = value;
+      if (q.key === 'product') {
+        appState.storeProfile.product = value;
+        appState.storeProfile.categoryGroup = groupLabel || 'Nhóm F&B';
+      }
+      if (q.key === 'businessModel') appState.storeProfile.businessModel = value;
+      if (q.key === 'customerSegment') appState.storeProfile.customerSegment = value;
+      if (q.key === 'positioning') appState.storeProfile.positioning = value;
+      if (q.key === 'experience') appState.storeProfile.experience = value;
+      if (q.key === 'area') appState.storeProfile.area = value;
+      if (q.key === 'legalForm') appState.storeProfile.legalForm = value;
+      if (q.key === 'premises') appState.storeProfile.premises = value;
+
+      currentChatStep++;
+      setTimeout(() => renderCurrentChatQuestion(), 280);
+    }
+
+    function submitFollowupAnswer(value) {
+      appendUserMessage(value);
+      appState.storeProfile.followupAnswer = value;
+      document.getElementById('chatProgressBar').style.width = '100%';
+      document.getElementById('chatProgressText').textContent = 'Hoàn tất!';
+
+      setTimeout(() => {
+        generateLegalDiagnosticResult();
+      }, 350);
+    }
+
+    function generateLegalDiagnosticResult() {
+      const p = appState.storeProfile;
+      const isFB = p.categoryGroup.includes('F&B');
+      const isLargeArea = p.area.includes('Trên 300m²') || p.area.includes('Trên 100m²');
+      const isCompany = p.legalForm.includes('Công ty');
+
+      // Cập nhật danh sách checklist phù hợp theo thực tế lựa chọn
+      const dynamicDocs = [
+        {
+          id: 'dkkd',
+          title: isCompany ? `Giấy chứng nhận đăng ký Doanh nghiệp (${p.legalForm})` : 'Giấy chứng nhận đăng ký Hộ kinh doanh cá thể',
+          desc: isCompany
+            ? 'Nộp hồ sơ tại Sở Kế hoạch & Đầu tư (Cổng thông tin quốc gia về đăng ký doanh nghiệp).'
+            : 'Nộp hồ sơ tại Bộ phận Một cửa UBND Quận/Huyện nơi đặt địa điểm quán.',
+          required: true,
+          completed: false,
+        },
+        {
+          id: 'tax_init',
+          title: 'Hồ sơ kê khai thuế ban đầu & Hóa đơn điện tử máy tính tiền',
+          desc: `Áp dụng cho mô hình ${p.product} (${p.businessModel}) theo Thông tư 40/2021/TT-BTC và Nghị định 70/2025/NĐ-CP.`,
+          required: true,
+          completed: false,
+        },
+      ];
+
+      if (isFB) {
+        dynamicDocs.push({
+          id: 'vsattp',
+          title: 'Giấy chứng nhận cơ sở đủ điều kiện An toàn thực phẩm (VSATTP)',
+          desc: p.followupAnswer.includes('bếp nấu')
+            ? 'Bắt buộc thẩm định bếp một chiều, nguồn gốc nguyên liệu tươi sống và tập huấn ATTP.'
+            : 'Bắt buộc đối với cơ sở pha chế đồ uống phục vụ khách tại chỗ.',
+          required: true,
+          completed: false,
+        });
+      }
+
+      if (p.product.includes('Net') || p.product.includes('Spa') || p.followupAnswer.includes('24/7')) {
+        dynamicDocs.push({
+          id: 'antt',
+          title: 'Giấy chứng nhận đủ điều kiện về An ninh trật tự (ANTT)',
+          desc: 'Cấp bởi Công an cấp Quận/Huyện đối với cơ sở dịch vụ trò chơi điện tử công cộng / hoạt động đặc thù.',
+          required: true,
+          completed: false,
+        });
+      }
+
+      dynamicDocs.push({
+        id: 'pccc',
+        title: isLargeArea ? 'Hồ sơ thẩm duyệt & Nghiệm thu thiết kế PCCC' : 'Hồ sơ quản lý PCCC cơ sở & Trang bị phương tiện chữa cháy tại chỗ',
+        desc: `Thiết kế phù hợp diện tích ${p.area} tại ${p.premises} theo Nghị định 50/2024/NĐ-CP.`,
+        required: true,
+        completed: false,
+      });
+
+      appState.checklist = dynamicDocs;
+
+      // Render thẻ tổng hợp pháp lý ngay trong khung chat
+      const box = document.getElementById('chatMessages');
+      const resultCard = document.createElement('div');
+      resultCard.className = 'bg-white border-2 border-sage-400 rounded-3xl p-5 shadow-md space-y-3';
+      resultCard.innerHTML = `
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <span class="px-3 py-1 rounded-full bg-sage-100 text-sage-800 text-xs font-extrabold">✅ BÁO CÁO CHẨN ĐOÁN PHÁP LÝ CHO "${escapeHtml(p.name.toUpperCase())}"</span>
+          <span class="text-xs font-semibold text-sage-600">${dynamicDocs.length} giấy tờ cần chuẩn bị</span>
+        </div>
+        <p class="text-xs sm:text-sm text-sage-700">
+          Dựa trên mô hình <strong>${p.product}</strong> (${p.businessModel}), quy mô <strong>${p.area}</strong>, hình thức <strong>${p.legalForm}</strong> tại <strong>${p.premises}</strong>, dưới đây là lộ trình giấy phép bắt buộc để quán hoạt động hợp pháp:
+        </p>
+        <div class="space-y-2">
+          ${dynamicDocs.map((d, i) => `
+            <div class="p-3 rounded-2xl bg-beige-50 border border-beige-200 flex items-start gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-sage-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-sage-900">${d.title}</div>
+                <div class="text-xs text-sage-600">${d.desc}</div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+      box.appendChild(resultCard);
+      box.scrollTop = box.scrollHeight;
+
+      document.getElementById('chatInputArea').innerHTML = `
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
+          <button onclick="initChatbot()" class="w-full sm:w-auto px-4 py-2.5 rounded-full bg-beige-100 hover:bg-beige-200 text-sage-800 text-xs font-bold transition">
+            ↺ Làm lại khảo sát
+          </button>
+          <button onclick="enterMainDashboard()" class="w-full sm:w-auto flex-1 py-3 px-6 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-sm font-extrabold transition shadow-md flex items-center justify-center gap-2">
+            <span>🚀 Chuyển sang Dashboard Quản Trị Quán</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function skipToDemoDashboard() {
+      enterMainDashboard();
+      showToast('Đã tải dữ liệu mẫu cho Tiệm Cà Phê Mộc Miên!');
+    }
+
+    function returnToChatbot() {
+      document.getElementById('mainApp').classList.add('hidden');
+      document.getElementById('onboardingScreen').classList.remove('hidden');
+      initChatbot();
+    }
+
+    function enterMainDashboard() {
+      document.getElementById('onboardingScreen').classList.add('hidden');
+      document.getElementById('mainApp').classList.remove('hidden');
+      syncAllViewsWithState();
+      switchTab('dashboard');
+    }
+
+    // =========================================================================
+    // 3. ĐIỀU HƯỚNG & ĐỒNG BỘ DASHBOARD
+    // =========================================================================
+    function switchTab(tabName) {
+      appState.currentTab = tabName;
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.classList.add('bg-sage-100', 'text-sage-900');
+          btn.classList.remove('text-sage-700');
+        } else {
+          btn.classList.remove('bg-sage-100', 'text-sage-900');
+          btn.classList.add('text-sage-700');
+        }
+      });
+
+      const subtitles = {
+        dashboard: 'Bảng điều khiển pháp lý & vận hành tổng quan',
+        aiscan: 'Công cụ AI quét rủi ro điều khoản hợp đồng thông minh',
+        documents: 'Hệ thống tạo mẫu đơn tự động & lưu trữ hồ sơ pháp lý',
+        decrees: 'Cập nhật Nghị định, Thông tư & chính sách thuế mới nhất',
+        revenue: 'Quản lý doanh thu, chi phí & dự tính thuế hộ kinh doanh',
+        experts: 'Kết nối Luật sư & Chuyên gia tư vấn 1-1 chuyên sâu',
+        forum: 'Cộng đồng chủ quán chia sẻ kinh nghiệm & hỏi đáp cùng chuyên gia',
+      };
+      document.getElementById('headerPageSubtitle').textContent = subtitles[tabName] || '';
+
+      if (tabName === 'revenue') {
+        renderAllFinanceCharts();
+      }
+      toggleMobileSidebar(false);
+    }
+
+    function toggleSidebarCollapse() {
+      appState.sidebarCollapsed = !appState.sidebarCollapsed;
+      const sidebar = document.getElementById('sidebar');
+      const icon = document.getElementById('collapseIcon');
+      if (appState.sidebarCollapsed) {
+        sidebar.classList.remove('w-72');
+        sidebar.classList.add('w-20');
+        icon.classList.add('rotate-180');
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.add('hidden'));
+      } else {
+        sidebar.classList.add('w-72');
+        sidebar.classList.remove('w-20');
+        icon.classList.remove('rotate-180');
+        document.querySelectorAll('.sidebar-label').forEach(el => el.classList.remove('hidden'));
+      }
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function syncAllViewsWithState() {
+      const p = appState.storeProfile;
+      document.getElementById('headerStoreName').textContent = p.name;
+      document.getElementById('headerStoreBadge').textContent = p.legalForm;
+      document.getElementById('dashStoreTitle').textContent = p.name;
+      document.getElementById('dashStoreSummary').textContent = `Lĩnh vực: ${p.product} • Mô hình: ${p.businessModel} • Phân khúc: ${p.positioning}`;
+
+      // Render 6 thông số định danh quán
+      const gridItems = [
+        { label: 'Sản phẩm / Dịch vụ', value: p.product, icon: '☕' },
+        { label: 'Mô hình vận hành', value: p.businessModel, icon: '🏪' },
+        { label: 'Khách hàng mục tiêu', value: p.customerSegment, icon: '👥' },
+        { label: 'Diện tích dự kiến', value: p.area, icon: '📐' },
+        { label: 'Hình thức pháp lý', value: p.legalForm, icon: '⚖️' },
+        { label: 'Loại mặt bằng', value: p.premises, icon: '📍' },
+      ];
+      document.getElementById('dashStoreGrid').innerHTML = gridItems.map(item => `
+        <div class="p-3.5 rounded-2xl bg-beige-50 border border-beige-200">
+          <div class="text-xs text-sage-500 font-medium mb-1">${item.icon} ${item.label}</div>
+          <div class="text-xs sm:text-sm font-bold text-sage-900 line-clamp-2">${escapeHtml(item.value)}</div>
+        </div>
+      `).join('');
+
+      // Đồng bộ form tạo mẫu hồ sơ
+      document.getElementById('tplStoreName').value = p.name;
+      document.getElementById('tplArea').value = p.area;
+
+      renderDashboardChecklist();
+      loadSampleContract('lease', true);
+      renderGlossary();
+      updateTemplatePreview();
+      renderSavedDocuments('all');
+      renderDecreesList();
+      renderFinanceSummaryAndTable();
+      renderExpertsList();
+      renderForumPosts();
+    }
+
+    function renderDashboardChecklist() {
+      const total = appState.checklist.length;
+      const done = appState.checklist.filter(i => i.completed).length;
+      const percent = total ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('checklistPercentBadge').textContent = `${percent}% (${done}/${total})`;
+      document.getElementById('checklistProgressBar').style.width = `${percent}%`;
+
+      document.getElementById('dashboardChecklistContainer').innerHTML = appState.checklist.map((item, idx) => `
+        <label class="flex items-start gap-3 p-3.5 rounded-2xl border transition cursor-pointer ${item.completed ? 'bg-sage-50/70 border-sage-200' : 'bg-white border-beige-300 hover:border-sage-400'}">
+          <input type="checkbox" ${item.completed ? 'checked' : ''} onchange="toggleChecklistItem(${idx})" class="mt-1 w-4 h-4 accent-sage-600 rounded" />
+          <div class="flex-1">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs sm:text-sm font-bold ${item.completed ? 'line-through text-sage-500' : 'text-sage-900'}">${item.title}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${item.completed ? 'bg-emerald-100 text-emerald-700' : (item.required ? 'bg-rose-100 text-rose-700' : 'bg-amber-100 text-amber-700')}">
+                ${item.completed ? 'Đã xong' : (item.required ? 'Bắt buộc' : 'Khuyến nghị')}
+              </span>
+            </div>
+            <p class="text-xs text-sage-600 mt-0.5">${item.desc}</p>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function toggleChecklistItem(idx) {
+      appState.checklist[idx].completed = !appState.checklist[idx].completed;
+      renderDashboardChecklist();
+      showToast(appState.checklist[idx].completed ? 'Đã đánh dấu hoàn thành giấy tờ!' : 'Đã cập nhật trạng thái giấy tờ.');
+    }
+
+    // =========================================================================
+    // 4. TÍNH NĂNG 1: AI SCAN (SMART CONTRACT AUDIT) & TỪ ĐIỂN PHÁP LÝ
+    // =========================================================================
+    const contractTemplates = {
+      lease: {
+        title: 'HỢP ĐỒNG THUÊ MẶT BẰNG KINH DOANH (Số 14/2026/HĐMB)',
+        paragraphs: [
+          'Điều 1. Đối tượng hợp đồng: Bên A đồng ý cho Bên B thuê mặt bằng tại tầng 1 số 28 Nguyễn Văn Lộc để kinh doanh dịch vụ ăn uống, giải khát với thời hạn 03 năm.',
+          'Điều 2. Giá thuê và phương thức thanh toán: Giá thuê là 22.000.000 VNĐ/tháng, thanh toán 03 tháng/lần. <span class="risk-clause active-clause" onclick="selectRiskClause(\'lease\', 0)">Nếu Bên B chậm thanh toán quá 03 ngày, Bên B phải chịu mức phạt vi phạm hợp đồng là 25% giá trị kỳ thanh toán và Bên A có quyền khóa cửa thu hồi mặt bằng ngay lập tức.</span>',
+          'Điều 3. Tiền đặt cọc: Bên B đặt cọc cho Bên A số tiền 66.000.000 VNĐ (tương đương 03 tháng tiền thuê). <span class="risk-clause" onclick="selectRiskClause(\'lease\', 1)">Trong mọi trường hợp chấm dứt hợp đồng trước hạn, kể cả khi cơ quan nhà nước quy hoạch giải tỏa hoặc dịch bệnh cấm mở cửa, Bên B đều mất toàn bộ tiền đặt cọc.</span>',
+          'Điều 4. Cải tạo mặt bằng: Bên B được phép sửa chữa, trang trí lại không gian quán nhưng <span class="risk-clause" onclick="selectRiskClause(\'lease\', 2)">khi hết hạn hợp đồng, toàn bộ trang thiết bị rời, máy pha chế và nội thất do Bên B lắp đặt mặc nhiên thuộc quyền sở hữu của Bên A mà không phải bồi hoàn.</span>',
+        ],
+        risks: [
+          {
+            severity: '🚨 RỦI RO CAO',
+            title: 'Phạt vi phạm vượt trần 8% & Tự ý khóa cửa thu hồi mặt bằng trái luật',
+            reason: 'Mức phạt 25% cao gấp 3 lần trần pháp luật cho phép. Ngoài ra, bên cho thuê tự ý khóa cửa giữ tài sản bên trong quán khi chưa có phán quyết của Tòa án là hành vi xâm phạm quyền sở hữu tài sản.',
+            law: '<strong>Điều 301 Luật Thương mại 2005:</strong> Mức phạt vi phạm hợp đồng không quá <strong>8%</strong> giá trị phần nghĩa vụ bị vi phạm. <strong>Điều 428 Bộ luật Dân sự 2015:</strong> Đơn phương chấm dứt hợp đồng phải báo trước một khoảng thời gian hợp lý.',
+            suggestion: '"Mức phạt chậm thanh toán không quá 8% trên số tiền chậm trả. Bên A chỉ có quyền chấm dứt hợp đồng nếu Bên B chậm thanh toán quá 15 ngày sau khi đã nhận thông báo nhắc nợ bằng văn bản."',
+          },
+          {
+            severity: '🚨 RỦI RO CAO',
+            title: 'Tước bỏ quyền nhận lại cọc trong trường hợp Bất khả kháng',
+            reason: 'Nếu mặt bằng bị thu hồi quy hoạch hoặc thiên tai, dịch bệnh khiến quán không thể kinh doanh, đây là sự kiện bất khả kháng khách quan, không phải lỗi của chủ quán.',
+            law: '<strong>Điều 156 & Điều 351 Bộ luật Dân sự 2015:</strong> Bên có nghĩa vụ không phải chịu trách nhiệm dân sự khi không thực hiện được nghĩa vụ do sự kiện bất khả kháng.',
+            suggestion: '"Trường hợp chấm dứt hợp đồng do sự kiện bất khả kháng hoặc do lỗi của Bên A, Bên A có trách nhiệm hoàn trả 100% tiền đặt cọc cho Bên B trong vòng 07 ngày làm việc."',
+          },
+          {
+            severity: '⚠️ RỦI RO TRUNG BÌNH',
+            title: 'Mất quyền sở hữu máy móc, thiết bị kinh doanh khi hết hạn thuê',
+            reason: 'Điều khoản gộp chung "máy pha chế, trang thiết bị rời" vào phần gắn liền với nhà sẽ khiến bạn mất trắng hàng trăm triệu tiền máy móc khi chuyển địa điểm.',
+            law: '<strong>Điều 105 Bộ luật Dân sự 2015:</strong> Phân biệt rõ động sản (máy móc, bàn ghế rời) thuộc quyền sở hữu của bên mua/lắp đặt với phần cải tạo gắn liền bất động sản.',
+            suggestion: '"Khi hết hạn hợp đồng, Bên B được quyền tháo dỡ và mang đi toàn bộ máy móc, trang thiết bị, nội thất rời do Bên B đầu tư; chỉ để lại phần cải tạo kết cấu tường, trần, sàn cố định."',
+          },
+        ],
+      },
+      supplier: {
+        title: 'HỢP ĐỒNG CUNG CẤP NGUYÊN VẬT LIỆU PHA CHẾ (Số 08/2026/HĐCC)',
+        paragraphs: [
+          'Điều 1. Hàng hóa: Bên Bán cung cấp hạt cà phê rang mộc và siro pha chế theo đơn đặt hàng hàng tuần của Quán.',
+          'Điều 2. Chất lượng & Đổi trả: <span class="risk-clause active-clause" onclick="selectRiskClause(\'supplier\', 0)">Bên Mua phải kiểm tra và khiếu nại chất lượng ngay tại thời điểm nhận hàng; sau khi ký biên bản giao nhận, Bên Bán miễn trừ toàn bộ trách nhiệm nếu hàng bị ẩm mốc hoặc hết hạn sử dụng bên trong bao bì.</span>',
+          'Điều 3. Cam kết độc quyền: <span class="risk-clause" onclick="selectRiskClause(\'supplier\', 1)">Trong suốt thời hạn hợp đồng, Quán không được nhập bất kỳ loại nguyên liệu đồ uống nào từ nhà cung cấp khác; nếu vi phạm sẽ bị phạt 50.000.000 VNĐ/lần.</span>',
+        ],
+        risks: [
+          {
+            severity: '🚨 RỦI RO CAO',
+            title: 'Miễn trừ trách nhiệm đối với khuyết tật ẩn giấu của nguyên liệu thực phẩm',
+            reason: 'Nguyên liệu đóng gói kín không thể kiểm tra chất lượng bên trong ngay lúc giao nhận. Nếu nguyên liệu hỏng gây ngộ độc thực phẩm cho khách, chủ quán sẽ gánh toàn bộ trách nhiệm pháp lý.',
+            law: '<strong>Điều 445 Bộ luật Dân sự 2015 & Luật An toàn thực phẩm:</strong> Bên bán phải bảo đảm chất lượng vật bán và chịu trách nhiệm về khuyết tật ẩn giấu của hàng hóa.',
+            suggestion: '"Bên Mua có quyền khiếu nại và yêu cầu đổi trả 100% trong vòng 07 ngày nếu phát hiện lỗi chất lượng bên trong bao bì nguyên seal hoặc hàng cận date dưới 6 tháng."',
+          },
+          {
+            severity: '⚠️ RỦI RO TRUNG BÌNH',
+            title: 'Điều khoản độc quyền cung ứng gây bó buộc thực đơn quán',
+            reason: 'Cấm quán nhập mọi loại nguyên liệu khác khiến bạn không thể sáng tạo món mới hoặc tìm nguồn thay thế khi nhà cung cấp hết hàng.',
+            law: '<strong>Luật Cạnh tranh 2018 & Nguyên tắc tự do thỏa thuận:</strong> Cần giới hạn phạm vi độc quyền chỉ trên nhóm sản phẩm cụ thể đã chiết khấu.',
+            suggestion: '"Cam kết ưu tiên nhập 100% dòng hạt cà phê Espresso từ Bên Bán để hưởng mức chiết khấu đại lý; Quán được tự do nhập các nguyên liệu bổ trợ khác."',
+          },
+        ],
+      },
+    };
+
+    const legalGlossaryData = [
+      { term: 'Sự kiện bất khả kháng', simple: 'Là những sự cố khách quan không thể lường trước và không thể khắc phục dù đã cố gắng (như bão lũ, hỏa hoạn từ bên ngoài, lệnh phong tỏa dịch bệnh). Khi gặp trường hợp này, bạn được miễn phạt hợp đồng.' },
+      { term: 'Phạt vi phạm vs Bồi thường thiệt hại', simple: 'Phạt vi phạm là khoản tiền phạt cố định do hai bên ghi trong hợp đồng (tối đa 8% giá trị phần vi phạm). Bồi thường thiệt hại là khoản tiền bù đắp tổn thất thực tế chứng minh được bằng hóa đơn, chứng từ.' },
+      { term: 'Cọc chết (Mất cọc)', simple: 'Là thỏa thuận nếu bên thuê tự ý bỏ ngang hợp đồng mà không có lỗi của chủ nhà thì sẽ mất toàn bộ số tiền đã đặt cọc ban đầu.' },
+      { term: 'Hóa đơn khởi tạo từ máy tính tiền', simple: 'Là hóa đơn điện tử xuất trực tiếp từ phần mềm bán hàng/máy POS của quán ngay khi khách thanh toán, dữ liệu tự động truyền về cơ quan thuế cuối ngày.' },
+      { term: 'Thuế khoán vs Thuế kê khai', simple: 'Thuế khoán là mức thuế cố định hàng tháng do cơ quan thuế ấn định cho hộ nhỏ lẻ. Thuế kê khai là tính thuế theo đúng doanh thu thực tế phát sinh hàng tháng/quý (áp dụng cho hộ quy mô lớn hoặc có hóa đơn).' },
+    ];
+
+    function loadSampleContract(type, silent = false) {
+      const data = contractTemplates[type];
+      if (!data) return;
+
+      if (!silent) {
+        const overlay = document.getElementById('aiScanningOverlay');
+        overlay.classList.remove('hidden');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+          renderContractContent(type);
+          showToast('AI Scan hoàn tất! Đã phát hiện các điểm cần lưu ý.');
+        }, 900);
+      } else {
+        renderContractContent(type);
+      }
+    }
+
+    function renderContractContent(type) {
+      const data = contractTemplates[type];
+      document.getElementById('scannedDocTitle').textContent = data.title;
+      document.getElementById('scannedContractBody').innerHTML = data.paragraphs.map(p => `<p>${p}</p>`).join('');
+      selectRiskClause(type, 0);
+    }
+
+    function selectRiskClause(type, idx) {
+      const data = contractTemplates[type];
+      const risk = data.risks[idx];
+      if (!risk) return;
+
+      document.querySelectorAll('.risk-clause').forEach((el, i) => {
+        if (i === idx) el.classList.add('active-clause');
+        else el.classList.remove('active-clause');
+      });
+
+      document.getElementById('riskSeverityBadge').textContent = risk.severity;
+      document.getElementById('riskClauseIndex').textContent = `Điều khoản #${idx + 1}/${data.risks.length}`;
+      document.getElementById('riskTitle').textContent = risk.title;
+      document.getElementById('riskReason').textContent = risk.reason;
+      document.getElementById('riskLawCitation').innerHTML = risk.law;
+      document.getElementById('riskSuggestion').textContent = risk.suggestion;
+    }
+
+    function handleContractFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const overlay = document.getElementById('aiScanningOverlay');
+      overlay.classList.remove('hidden');
+      setTimeout(() => {
+        overlay.classList.add('hidden');
+        loadSampleContract('lease', true);
+        document.getElementById('scannedDocTitle').textContent = `KẾT QUẢ AI SCAN: ${file.name.toUpperCase()}`;
+        showToast(`Đã quét xong tệp "${file.name}"!`);
+      }, 1200);
+    }
+
+    function renderGlossary(keyword = '') {
+      const filtered = legalGlossaryData.filter(g =>
+        g.term.toLowerCase().includes(keyword.toLowerCase()) ||
+        g.simple.toLowerCase().includes(keyword.toLowerCase())
+      );
+      document.getElementById('glossaryList').innerHTML = filtered.map(g => `
+        <div class="p-3 rounded-2xl bg-beige-50 border border-beige-200">
+          <div class="text-xs font-extrabold text-sage-900">📌 ${g.term}</div>
+          <p class="text-xs text-sage-600 mt-1 leading-relaxed">${g.simple}</p>
+        </div>
+      `).join('');
+    }
+
+    function filterGlossary() {
+      const kw = document.getElementById('glossarySearchInput').value;
+      renderGlossary(kw);
+    }
+
+    function exportScanReportPDF() {
+      const title = document.getElementById('scannedDocTitle').textContent;
+      const riskTitle = document.getElementById('riskTitle').textContent;
+      const riskLaw = document.getElementById('riskLawCitation').innerHTML;
+      const riskSug = document.getElementById('riskSuggestion').textContent;
+
+      const printArea = document.getElementById('printArea');
+      printArea.innerHTML = `
+        <div class="legal-doc-font" style="font-family: 'Times New Roman', Times, serif; line-height: 1.65; color: #111; font-size: 14pt;">
+          <h2 style="text-align:center; font-weight:bold;">BÁO CÁO RÀ SOÁT RỦI RO PHÁP LÝ — KHAI LỘ AI</h2>
+          <p><strong>Cơ sở kinh doanh:</strong> ${escapeHtml(appState.storeProfile.name)}</p>
+          <p><strong>Tài liệu rà soát:</strong> ${escapeHtml(title)}</p>
+          <hr/>
+          <h3>Điểm rủi ro nổi bật được phát hiện:</h3>
+          <p><strong>Vấn đề:</strong> ${escapeHtml(riskTitle)}</p>
+          <p>${riskLaw}</p>
+          <p><strong>Đề xuất sửa đổi:</strong> ${escapeHtml(riskSug)}</p>
+          <p style="margin-top:30px; font-style:italic; text-align:center;">Khai Lộ — Đơn giản hóa pháp luật, khai mở con đường kinh doanh</p>
+        </div>
+      `;
+      window.print();
+    }
+
+    // =========================================================================
+    // 5. TÍNH NĂNG 2: TẠO MẪU HỒ SƠ TỰ ĐỘNG & QUẢN LÝ KHO HỒ SƠ
+    // =========================================================================
+    function getGeneratedTemplateText() {
+      const tpl = document.getElementById('templateSelector').value;
+      const storeName = document.getElementById('tplStoreName').value || appState.storeProfile.name;
+      const area = document.getElementById('tplArea').value || appState.storeProfile.area;
+      const owner = document.getElementById('tplOwnerName').value || 'Nguyễn Minh Anh';
+      const cccd = document.getElementById('tplCCCD').value || '001198012345';
+      const capital = document.getElementById('tplCapital').value || '150.000.000';
+      const address = document.getElementById('tplAddress').value || 'Hà Nội';
+      const product = appState.storeProfile.product;
+
+      if (tpl === 'hkd') {
+        return {
+          title: `Giấy đề nghị đăng ký Hộ kinh doanh - ${storeName}`,
+          type: 'Đăng ký kinh doanh',
+          html: `
+            <div class="text-center font-bold mb-4">
+              <div>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+              <div class="underline">Độc lập - Tự do - Hạnh phúc</div>
+              <div class="mt-3 text-base">GIẤY ĐỀ NGHỊ ĐĂNG KÝ HỘ KINH DOANH</div>
+            </div>
+            <p><strong>Kính gửi:</strong> Phòng Tài chính - Kế hoạch UBND Quận/Huyện</p>
+            <p><strong>1. Người đại diện hộ kinh doanh:</strong> ${escapeHtml(owner)} — Số CCCD: ${escapeHtml(cccd)}</p>
+            <p><strong>2. Tên hộ kinh doanh đăng ký:</strong> ${escapeHtml(storeName.toUpperCase())}</p>
+            <p><strong>3. Địa điểm kinh doanh:</strong> ${escapeHtml(address)} (Diện tích: ${escapeHtml(area)})</p>
+            <p><strong>4. Ngành, nghề kinh doanh chính:</strong> Kinh doanh dịch vụ ${escapeHtml(product)} (${escapeHtml(appState.storeProfile.businessModel)})</p>
+            <p><strong>5. Vốn kinh doanh:</strong> ${escapeHtml(capital)} VNĐ</p>
+            <p class="mt-4">Tôi xin cam đoan toàn bộ nội dung kê khai trên là hoàn toàn trung thực và chịu trách nhiệm trước pháp luật.</p>
+            <div class="text-right mt-6 font-bold">Người đại diện Hộ kinh doanh<br/><span class="font-normal italic">(Ký và ghi rõ họ tên)</span><br/><br/>${escapeHtml(owner)}</div>
+          `,
+        };
+      }
+      if (tpl === 'vsattp') {
+        return {
+          title: `Đơn xin cấp GCN An toàn thực phẩm - ${storeName}`,
+          type: 'Giấy phép VSATTP',
+          html: `
+            <div class="text-center font-bold mb-4">
+              <div>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+              <div class="underline">Độc lập - Tự do - Hạnh phúc</div>
+              <div class="mt-3 text-base">ĐƠN ĐỀ NGHỊ CẤP GIẤY CHỨNG NHẬN CƠ SỞ ĐỦ ĐIỀU KIỆN AN TOÀN THỰC PHẨM</div>
+            </div>
+            <p><strong>Kính gửi:</strong> Chi cục An toàn vệ sinh thực phẩm / UBND Quận</p>
+            <p><strong>Tên cơ sở:</strong> ${escapeHtml(storeName)}</p>
+            <p><strong>Chủ cơ sở:</strong> ${escapeHtml(owner)} (CCCD: ${escapeHtml(cccd)})</p>
+            <p><strong>Địa chỉ cơ sở:</strong> ${escapeHtml(address)} — Diện tích mặt bằng: ${escapeHtml(area)}</p>
+            <p><strong>Loại hình chế biến/kinh doanh:</strong> ${escapeHtml(product)} (${escapeHtml(appState.storeProfile.followupAnswer)})</p>
+            <p class="mt-3">Cơ sở cam kết bố trí khu vực pha chế/chế biến tách biệt nguồn ô nhiễm, sử dụng nguồn nước sạch đạt chuẩn và toàn bộ nhân viên trực tiếp phục vụ đã được tập huấn kiến thức ATTP & khám sức khỏe định kỳ.</p>
+            <div class="text-right mt-6 font-bold">Chủ cơ sở<br/>${escapeHtml(owner)}</div>
+          `,
+        };
+      }
+      if (tpl === 'pccc') {
+        return {
+          title: `Phương án PCCC cơ sở - ${storeName}`,
+          type: 'Hồ sơ PCCC',
+          html: `
+            <div class="text-center font-bold mb-4">
+              <div>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+              <div class="underline">Độc lập - Tự do - Hạnh phúc</div>
+              <div class="mt-3 text-base">BẢN CAM KẾT ĐẢM BẢO ĐIỀU KIỆN AN TOÀN PCCC CƠ SỞ</div>
+            </div>
+            <p><strong>Tên cơ sở kinh doanh:</strong> ${escapeHtml(storeName)}</p>
+            <p><strong>Người đứng đầu cơ sở:</strong> ${escapeHtml(owner)} — CCCD: ${escapeHtml(cccd)}</p>
+            <p><strong>Địa chỉ & Quy mô:</strong> ${escapeHtml(address)} • Diện tích: ${escapeHtml(area)}</p>
+            <p><strong>Phương án trang bị PCCC tại chỗ (Theo Nghị định 50/2024/NĐ-CP):</strong></p>
+            <ul class="list-disc pl-5 space-y-1">
+              <li>Trang bị tối thiểu 02 bình chữa cháy bột ABC và 01 bình khí CO2 có tem kiểm định còn hạn.</li>
+              <li>Niêm yết Nội quy PCCC, Tiêu lệnh chữa cháy và sơ đồ thoát nạn tại vị trí dễ quan sát.</li>
+              <li>Hệ thống dây dẫn điện đi trong ống gen chống cháy, có aptomat tự ngắt khi quá tải.</li>
+            </ul>
+            <div class="text-right mt-6 font-bold">Người đứng đầu cơ sở<br/>${escapeHtml(owner)}</div>
+          `,
+        };
+      }
+      return {
+        title: `Hợp đồng lao động nhân viên - ${storeName}`,
+        type: 'Hợp đồng nhân sự',
+        html: `
+          <div class="text-center font-bold mb-4">
+            <div>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+            <div class="underline">Độc lập - Tự do - Hạnh phúc</div>
+            <div class="mt-3 text-base">HỢP ĐỒNG LAO ĐỘNG BÁN THỜI GIAN (PART-TIME)</div>
+          </div>
+          <p><strong>Bên A (Người sử dụng lao động):</strong> Cơ sở ${escapeHtml(storeName)} — Đại diện: Ông/Bà ${escapeHtml(owner)}</p>
+          <p><strong>Địa chỉ làm việc:</strong> ${escapeHtml(address)}</p>
+          <p><strong>Bên B (Người lao động):</strong> Nhân viên Pha chế / Phục vụ bàn</p>
+          <p><strong>Điều 1. Công việc & Thời giờ làm việc:</strong> Làm việc theo ca linh hoạt 4-6 tiếng/ngày tại ${escapeHtml(storeName)}.</p>
+          <p><strong>Điều 2. Tiền lương & Phụ cấp:</strong> Mức lương 28.000đ/giờ + phụ cấp ăn ca, thanh toán vào ngày 05 hàng tháng.</p>
+          <div class="text-right mt-6 font-bold">Đại diện Bên A<br/>${escapeHtml(owner)}</div>
+        `,
+      };
+    }
+
+    function updateTemplatePreview() {
+      const res = getGeneratedTemplateText();
+      document.getElementById('templateLivePreview').innerHTML = res.html;
+    }
+
+    function saveGeneratedDocument() {
+      const res = getGeneratedTemplateText();
+      appState.savedDocs.unshift({
+        id: 'doc_' + Date.now(),
+        title: res.title,
+        type: res.type,
+        status: 'completed',
+        updatedAt: 'Vừa tạo xong',
+        content: document.getElementById('templateLivePreview').innerText,
+      });
+      renderSavedDocuments('all');
+      showToast('Đã lưu hồ sơ mới vào Kho Hồ Sơ!');
+    }
+
+    function downloadGeneratedDoc() {
+      const res = getGeneratedTemplateText();
+      const text = document.getElementById('templateLivePreview').innerText;
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${res.title}.txt`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đang tải xuống file hồ sơ...');
+    }
+
+    function printPreviewDocument() {
+      const html = document.getElementById('templateLivePreview').innerHTML;
+      document.getElementById('printArea').innerHTML = `<div class="legal-doc-font" style="font-family:'Times New Roman', Times, serif; font-size:14pt; line-height:1.65; padding:24px; color:#111;">${html}</div>`;
+      window.print();
+    }
+
+    function renderSavedDocuments(filterStatus = 'all') {
+      document.querySelectorAll('.doc-filter-btn').forEach(btn => {
+        if (btn.getAttribute('onclick').includes(`'${filterStatus}'`)) {
+          btn.classList.add('bg-sage-500', 'text-white');
+          btn.classList.remove('bg-beige-100', 'text-sage-700');
+        } else {
+          btn.classList.remove('bg-sage-500', 'text-white');
+          btn.classList.add('bg-beige-100', 'text-sage-700');
+        }
+      });
+
+      const list = filterStatus === 'all'
+        ? appState.savedDocs
+        : appState.savedDocs.filter(d => d.status === filterStatus);
+
+      const statusMeta = {
+        completed: { label: 'Đã hoàn thành', cls: 'bg-emerald-100 text-emerald-800' },
+        revision: { label: 'Cần sửa đổi', cls: 'bg-amber-100 text-amber-800' },
+        missing: { label: 'Còn thiếu', cls: 'bg-rose-100 text-rose-800' },
+      };
+
+      document.getElementById('savedDocumentsList').innerHTML = list.map(doc => {
+        const st = statusMeta[doc.status] || statusMeta.completed;
+        return `
+          <div class="p-5 rounded-3xl bg-beige-50/70 border border-sage-200/80 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="text-[11px] font-bold text-sage-500 uppercase">${escapeHtml(doc.type)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${st.cls}">${st.label}</span>
+              </div>
+              <h4 class="text-sm font-bold text-sage-900">${escapeHtml(doc.title)}</h4>
+              <p class="text-xs text-sage-500 mt-1">Cập nhật: ${escapeHtml(doc.updatedAt)}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-beige-200">
+              <button onclick="viewSavedDocDetail('${doc.id}')" class="px-3 py-1.5 rounded-full bg-white hover:bg-sage-100 text-sage-800 border border-sage-200 text-xs font-bold transition">
+                👁 Xem chi tiết
+              </button>
+              <button onclick="cycleSavedDocStatus('${doc.id}')" class="px-3 py-1.5 rounded-full bg-white hover:bg-amber-50 text-sage-800 border border-sage-200 text-xs font-bold transition">
+                🔄 Đổi trạng thái
+              </button>
+              <button onclick="exportSavedDocPDF('${doc.id}')" class="px-3 py-1.5 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold transition ml-auto">
+                📥 Xuất PDF
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function filterSavedDocs(status) {
+      renderSavedDocuments(status);
+    }
+
+    function cycleSavedDocStatus(id) {
+      const order = ['completed', 'revision', 'missing'];
+      const doc = appState.savedDocs.find(d => d.id === id);
+      if (!doc) return;
+      const nextIdx = (order.indexOf(doc.status) + 1) % order.length;
+      doc.status = order[nextIdx];
+      renderSavedDocuments('all');
+      showToast('Đã cập nhật trạng thái hồ sơ!');
+    }
+
+    function viewSavedDocDetail(id) {
+      const doc = appState.savedDocs.find(d => d.id === id);
+      if (!doc) return;
+      document.getElementById('detailModalBadge').textContent = doc.type;
+      document.getElementById('detailModalTitle').textContent = doc.title;
+      document.getElementById('detailModalBody').innerHTML = `
+        <pre class="legal-doc-font whitespace-pre-wrap text-[15px] bg-beige-50 p-5 rounded-2xl border border-beige-200 leading-relaxed text-gray-900">${escapeHtml(doc.content)}</pre>
+      `;
+      openDetailModal();
+    }
+
+    function exportSavedDocPDF(id) {
+      const doc = appState.savedDocs.find(d => d.id === id);
+      if (!doc) return;
+      document.getElementById('printArea').innerHTML = `
+        <div class="legal-doc-font" style="font-family:'Times New Roman', Times, serif; font-size:14pt; padding:24px; line-height:1.65; color:#111;">
+          <h2 style="text-align:center;">${escapeHtml(doc.title)}</h2>
+          <pre style="white-space:pre-wrap; font-family:'Times New Roman', Times, serif;">${escapeHtml(doc.content)}</pre>
+        </div>
+      `;
+      window.print();
+    }
+
+    // =========================================================================
+    // 6. TÍNH NĂNG 3: BẢNG CẬP NHẬT NGHỊ ĐỊNH & TRÍCH DẪN NGUYÊN VĂN
+    // =========================================================================
+    function renderDecreesList() {
+      const unreadCount = appState.decrees.filter(d => d.isNew).length;
+      const badge = document.getElementById('sidebarDecreeBadge');
+      const dot = document.getElementById('headerNotifDot');
+      if (unreadCount > 0) {
+        badge.textContent = `${unreadCount} mới`;
+        badge.classList.remove('hidden');
+        dot.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+        dot.classList.add('hidden');
+      }
+
+      document.getElementById('decreesListContainer').innerHTML = appState.decrees.map(dec => `
+        <div onclick="openDecreeFullText('${dec.id}')" class="p-5 rounded-3xl border transition cursor-pointer flex flex-col justify-between gap-3 ${dec.isNew ? 'bg-sage-50/80 border-sage-300 shadow-2xs' : 'bg-beige-50/60 border-beige-200 hover:border-sage-300'}">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-sage-600 text-white text-xs font-bold">${dec.code}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-white border border-sage-200 text-sage-700 text-[11px] font-semibold">${dec.tag}</span>
+              </div>
+              ${dec.isNew ? '<span class="px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-extrabold">MỚI</span>' : `<span class="text-[11px] text-sage-500">${dec.date}</span>`}
+            </div>
+            <h4 class="text-sm sm:text-base font-bold text-sage-900 leading-snug">${dec.title}</h4>
+            <p class="text-xs text-sage-600 mt-2 leading-relaxed">${dec.impact}</p>
+            <div class="legal-doc-font mt-3 p-3 rounded-2xl bg-white/90 border border-sage-200/80 text-[13px] text-gray-800 line-clamp-2 italic">
+              ${escapeHtml(dec.fullText)}
+            </div>
+          </div>
+          <div class="pt-2 border-t border-sage-200/60 flex items-center justify-between text-xs font-bold text-sage-700">
+            <span>📜 Bấm để đọc toàn bộ trích dẫn nguyên văn</span>
+            <span>→</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openDecreeFullText(id) {
+      const dec = appState.decrees.find(d => d.id === id);
+      if (!dec) return;
+      dec.isNew = false;
+      renderDecreesList();
+
+      document.getElementById('detailModalBadge').textContent = `${dec.code} • ${dec.tag}`;
+      document.getElementById('detailModalTitle').textContent = dec.title;
+      document.getElementById('detailModalBody').innerHTML = `
+        <div class="p-4 rounded-2xl bg-sage-50 border border-sage-200">
+          <div class="text-xs font-extrabold text-sage-800 mb-1">💡 Tác động trực tiếp đến "${escapeHtml(appState.storeProfile.name)}":</div>
+          <p class="text-xs sm:text-sm text-sage-700">${escapeHtml(dec.impact)}</p>
+        </div>
+        <div>
+          <div class="text-xs font-extrabold text-sage-900 uppercase tracking-wide mb-2">📜 Trích dẫn nguyên văn quy định pháp luật (Chuẩn văn bản):</div>
+          <div class="legal-doc-font p-5 rounded-2xl bg-beige-50 border border-beige-300 text-[15px] whitespace-pre-wrap leading-relaxed text-gray-900">${escapeHtml(dec.fullText)}</div>
+        </div>
+      `;
+      openDetailModal();
+    }
+
+    function markAllDecreesRead() {
+      appState.decrees.forEach(d => d.isNew = false);
+      renderDecreesList();
+      showToast('Đã đánh dấu đã đọc toàn bộ nghị định mới!');
+    }
+
+    // =========================================================================
+    // 7. TÍNH NĂNG 4: KIỂM SOÁT DOANH THU & TÍNH THUẾ (CHART.JS)
+    // =========================================================================
+    let lineChartInstance = null;
+    let barChartInstance = null;
+    let groupedMonthlyChartInstance = null;
+
+    function getTaxRatesByIndustry() {
+      const isFB = appState.storeProfile.categoryGroup.includes('F&B');
+      if (isFB) {
+        return { gtgt: 0.03, tncn: 0.015, label: 'Ngành F&B (Dịch vụ ăn uống): 3% GTGT + 1.5% TNCN = 4.5%' };
+      }
+      return { gtgt: 0.05, tncn: 0.02, label: 'Ngành Dịch vụ (Spa/Gym/Net/Photobooth): 5% GTGT + 2% TNCN = 7.0%' };
+    }
+
+    function renderFinanceSummaryAndTable() {
+      const rates = getTaxRatesByIndustry();
+      document.getElementById('taxRateExplanation').textContent = `Áp dụng tỷ lệ thuế theo Thông tư 40/2021/TT-BTC — ${rates.label} trên doanh thu.`;
+
+      const totalRev = appState.monthlyFinance.reduce((s, r) => s + r.revenue, 0);
+      const totalCost = appState.monthlyFinance.reduce((s, r) => s + r.cost, 0);
+      const totalTax = totalRev * (rates.gtgt + rates.tncn);
+      const netProfit = totalRev - totalCost - totalTax;
+
+      document.getElementById('financeSummaryCards').innerHTML = `
+        <div class="p-4 rounded-2xl bg-sage-50 border border-sage-200">
+          <div class="text-xs font-semibold text-sage-600">Tổng doanh thu (6 tháng)</div>
+          <div class="text-xl font-extrabold text-sage-900 mt-1">${totalRev.toFixed(1)} triệu đ</div>
+          <div class="text-[11px] text-emerald-700 font-semibold mt-0.5">↑ Vượt ngưỡng miễn thuế 100tr/năm</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-beige-100 border border-beige-300">
+          <div class="text-xs font-semibold text-sage-600">Tổng chi phí vận hành</div>
+          <div class="text-xl font-extrabold text-sage-900 mt-1">${totalCost.toFixed(1)} triệu đ</div>
+          <div class="text-[11px] text-sage-500 mt-0.5">Mặt bằng, nguyên liệu, nhân sự</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+          <div class="text-xs font-semibold text-amber-800">Thuế dự kiến phải nộp</div>
+          <div class="text-xl font-extrabold text-amber-900 mt-1">${totalTax.toFixed(2)} triệu đ</div>
+          <div class="text-[11px] text-amber-700 mt-0.5">Gồm GTGT (${(rates.gtgt*100).toFixed(1)}%) & TNCN (${(rates.tncn*100).toFixed(1)}%)</div>
+        </div>
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div class="text-xs font-semibold text-emerald-800">Lợi nhuận ròng sau thuế</div>
+          <div class="text-xl font-extrabold text-emerald-900 mt-1">${netProfit.toFixed(2)} triệu đ</div>
+          <div class="text-[11px] text-emerald-700 mt-0.5">Biên lợi nhuận ròng: ${((netProfit / totalRev) * 100).toFixed(1)}%</div>
+        </div>
+      `;
+
+      document.getElementById('revenueTableBody').innerHTML = appState.monthlyFinance.map(row => {
+        const gtgt = row.revenue * rates.gtgt;
+        const tncn = row.revenue * rates.tncn;
+        const taxSum = gtgt + tncn;
+        const profit = row.revenue - row.cost - taxSum;
+        return `
+          <tr class="hover:bg-beige-50/80 transition">
+            <td class="py-3 px-4 font-bold text-sage-900">${escapeHtml(row.month)}</td>
+            <td class="py-3 px-4 font-semibold text-sage-800">${row.revenue.toFixed(1)} tr</td>
+            <td class="py-3 px-4 text-sage-600">${row.cost.toFixed(1)} tr</td>
+            <td class="py-3 px-4 text-amber-700">${gtgt.toFixed(2)} tr</td>
+            <td class="py-3 px-4 text-amber-700">${tncn.toFixed(2)} tr</td>
+            <td class="py-3 px-4 font-bold text-rose-700">${taxSum.toFixed(2)} tr</td>
+            <td class="py-3 px-4 font-extrabold text-emerald-700">${profit.toFixed(2)} tr</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderAllFinanceCharts() {
+      const labels = appState.monthlyFinance.map(m => m.month);
+      const revData = appState.monthlyFinance.map(m => m.revenue);
+      const rates = getTaxRatesByIndustry();
+      const profitData = appState.monthlyFinance.map(m => +(m.revenue - m.cost - m.revenue * (rates.gtgt + rates.tncn)).toFixed(1));
+
+      // 1. Biểu đồ đường (Line Chart) - Tăng trưởng doanh thu theo tháng
+      const ctxLine = document.getElementById('monthlyLineChart');
+      if (ctxLine) {
+        if (lineChartInstance) lineChartInstance.destroy();
+        lineChartInstance = new Chart(ctxLine, {
+          type: 'line',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Doanh thu (Triệu đ)',
+                data: revData,
+                borderColor: '#4689EC',
+                backgroundColor: 'rgba(107, 169, 250, 0.22)',
+                fill: true,
+                tension: 0.35,
+                borderWidth: 3,
+                pointRadius: 5,
+                pointBackgroundColor: '#2E6CD4',
+              },
+              {
+                label: 'Lợi nhuận sau thuế (Triệu đ)',
+                data: profitData,
+                borderColor: '#D97706',
+                backgroundColor: 'transparent',
+                borderDash: [5, 5],
+                tension: 0.35,
+                borderWidth: 2.5,
+                pointRadius: 4,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } },
+          },
+        });
+      }
+
+      // 2. Biểu đồ cột (Bar Chart) - Doanh thu theo từng mặt hàng
+      const ctxBar = document.getElementById('productBarChart');
+      if (ctxBar) {
+        if (barChartInstance) barChartInstance.destroy();
+        const prodLabels = appState.productPerformance.map(p => p.name);
+        const prodTotals = appState.productPerformance.map(p => p.monthly.reduce((a, b) => a + b, 0));
+
+        barChartInstance = new Chart(ctxBar, {
+          type: 'bar',
+          data: {
+            labels: prodLabels,
+            datasets: [
+              {
+                label: 'Tổng doanh thu (Triệu đ)',
+                data: prodTotals,
+                backgroundColor: ['#4689EC', '#6BA9FA', '#9CC8FF', '#CFC1AA'],
+                borderRadius: 12,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+          },
+        });
+      }
+
+      // 3. Biểu đồ cột nhóm: Doanh thu theo mặt hàng qua từng tháng
+      const ctxProdMonthly = document.getElementById('productMonthlyChart');
+      if (ctxProdMonthly) {
+        if (groupedMonthlyChartInstance) groupedMonthlyChartInstance.destroy();
+        const colors = ['#2E6CD4', '#6BA9FA', '#E0A96D', '#8FB8DE'];
+        groupedMonthlyChartInstance = new Chart(ctxProdMonthly, {
+          type: 'bar',
+          data: {
+            labels: labels.slice(0, 6),
+            datasets: appState.productPerformance.map((prod, idx) => ({
+              label: prod.name,
+              data: prod.monthly,
+              backgroundColor: colors[idx % colors.length],
+              borderRadius: 8,
+            })),
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: 'bottom' } },
+            scales: {
+              x: { grid: { display: false } },
+              y: { title: { display: true, text: 'Triệu VNĐ' } },
+            },
+          },
+        });
+      }
+    }
+
+    function addMonthlyRevenueRow() {
+      const m = document.getElementById('newMonthName').value.trim();
+      const r = parseFloat(document.getElementById('newMonthRev').value);
+      const c = parseFloat(document.getElementById('newMonthCost').value);
+      if (!m || isNaN(r) || isNaN(c)) {
+        showToast('Vui lòng nhập đầy đủ Tên tháng, Doanh thu và Chi phí!');
+        return;
+      }
+      appState.monthlyFinance.push({ month: m, revenue: r, cost: c });
+      document.getElementById('newMonthName').value = '';
+      document.getElementById('newMonthRev').value = '';
+      document.getElementById('newMonthCost').value = '';
+      renderFinanceSummaryAndTable();
+      renderAllFinanceCharts();
+      showToast(`Đã cập nhật doanh thu ${m} và tự động tính lại thuế!`);
+    }
+
+    function downloadSampleCSV() {
+      const csvContent = 'Thang,DoanhThu_Trieu,ChiPhi_Trieu\nThang 1,68,42\nThang 2,74,45\nThang 3,82,48\nThang 4,91,52\nThang 5,105,58\nThang 6,118,63\nThang 7,126,65';
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'KhaiLo_Mau_DoanhThu_ThuChi.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải xuống file Excel/CSV mẫu!');
+    }
+
+    function handleCSVImport(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const lines = e.target.result.split(/\r?\n/).filter(l => l.trim());
+        const parsed = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(',');
+          if (cols.length >= 3 && !isNaN(parseFloat(cols[1]))) {
+            parsed.push({
+              month: cols[0].trim(),
+              revenue: parseFloat(cols[1]),
+              cost: parseFloat(cols[2]) || 0,
+            });
+          }
+        }
+        if (parsed.length > 0) {
+          appState.monthlyFinance = parsed;
+          renderFinanceSummaryAndTable();
+          renderAllFinanceCharts();
+          showToast(`Đã đồng bộ ${parsed.length} tháng dữ liệu từ file "${file.name}"!`);
+        } else {
+          showToast('File chưa đúng định dạng cột (Thang, DoanhThu, ChiPhi).');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 8. TÍNH NĂNG 5: KẾT NỐI CHUYÊN GIA & ĐÁNH GIÁ THỰC TẾ
+    // =========================================================================
+    function renderExpertsList() {
+      document.getElementById('expertsGrid').innerHTML = appState.experts.map(exp => `
+        <div class="bg-white rounded-3xl p-6 border border-sage-200/80 shadow-xs flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-sage-100 text-sage-800 font-extrabold text-base flex items-center justify-center shrink-0">
+                  ${exp.name.split(' ').pop()[0]}
+                </div>
+                <div>
+                  <h3 class="text-base font-extrabold text-sage-900">${escapeHtml(exp.name)}</h3>
+                  <p class="text-xs text-sage-600 font-medium">${escapeHtml(exp.role)}</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-extrabold">★ ${exp.rating} (${exp.reviewCount})</span>
+            </div>
+
+            <div class="p-3 rounded-2xl bg-beige-50 border border-beige-200 text-xs text-sage-700 space-y-1 mb-4">
+              <div><strong>Kinh nghiệm:</strong> ${escapeHtml(exp.exp)}</div>
+              <div><strong>Thế mạnh:</strong> ${escapeHtml(exp.specialty)}</div>
+              <div class="pt-1 text-sage-900 font-extrabold">Phí tư vấn: ${escapeHtml(exp.fee)}</div>
+            </div>
+
+            <!-- Phần đánh giá & comment của người dùng khác -->
+            <div class="space-y-2">
+              <div class="text-xs font-bold text-sage-800">💬 Đánh giá từ chủ quán đã tư vấn:</div>
+              <div class="space-y-2 max-h-40 overflow-y-auto pr-1">
+                ${exp.reviews.map(r => `
+                  <div class="p-2.5 rounded-2xl bg-sage-50/70 border border-sage-200/70 text-xs">
+                    <div class="flex items-center justify-between font-bold text-sage-900">
+                      <span>${escapeHtml(r.user)}</span>
+                      <span class="text-amber-500">${'★'.repeat(r.rating)}</span>
+                    </div>
+                    <p class="text-sage-600 mt-1 leading-relaxed">"${escapeHtml(r.comment)}"</p>
+                  </div>
+                `).join('')}
+              </div>
+
+              <!-- Thêm nhận xét mới -->
+              <form onsubmit="event.preventDefault(); addExpertReview('${exp.id}', this);" class="flex gap-1.5 pt-1">
+                <input type="text" name="reviewText" placeholder="Viết đánh giá của bạn..." class="flex-1 px-3 py-1.5 rounded-full bg-beige-50 border border-sage-200 text-xs focus:outline-none" />
+                <button type="submit" class="px-3 py-1.5 rounded-full bg-beige-200 hover:bg-sage-200 text-sage-800 text-xs font-bold">Gửi</button>
+              </form>
+            </div>
+          </div>
+
+          <button onclick="openExpertBooking('${exp.id}')" class="w-full py-3 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs sm:text-sm font-bold transition shadow-xs">
+            📅 Đặt lịch tư vấn 1-1 (${exp.fee})
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function addExpertReview(expId, form) {
+      const val = form.reviewText.value.trim();
+      if (!val) return;
+      const exp = appState.experts.find(e => e.id === expId);
+      if (!exp) return;
+      const reviewer = appState.user ? appState.user.name : `Chủ quán ${appState.storeProfile.name}`;
+      exp.reviews.unshift({ user: reviewer, rating: 5, comment: val });
+      exp.reviewCount++;
+      renderExpertsList();
+      showToast('Cảm ơn bạn đã gửi đánh giá chuyên gia!');
+    }
+
+    function openExpertBooking(expId) {
+      const exp = appState.experts.find(e => e.id === expId);
+      if (!exp) return;
+      document.getElementById('payServiceTitle').textContent = `Tư vấn 1-1 cùng ${exp.name}`;
+      document.getElementById('payServiceDesc').textContent = exp.specialty;
+      document.getElementById('payServiceAmount').textContent = exp.fee;
+      appState.pendingPaymentCallback = () => {
+        showToast(`Đặt lịch thành công! ${exp.name} sẽ liên hệ với bạn trong 10 phút.`);
+      };
+      openPaymentModal();
+    }
+
+    // =========================================================================
+    // 9. TÍNH NĂNG 6: DIỄN ĐÀN CÙNG KINH DOANH & GÓI 99K CHUYÊN GIA TRẢ LỜI
+    // =========================================================================
+    function renderForumPosts() {
+      document.getElementById('forumPostsContainer').innerHTML = appState.forumPosts.map(post => `
+        <article class="bg-white rounded-3xl p-6 border ${post.hasExpertBoost ? 'border-amber-300 shadow-sm' : 'border-sage-200/80 shadow-xs'} space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-full bg-sage-100 text-sage-800 font-bold text-xs flex items-center justify-center">
+                ${post.author[0]}
+              </div>
+              <div>
+                <div class="text-xs sm:text-sm font-bold text-sage-900">${escapeHtml(post.author)}</div>
+                <div class="text-[11px] text-sage-500">${escapeHtml(post.storeInfo)} • ${post.time}</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full bg-beige-100 text-sage-800 text-[11px] font-bold">${escapeHtml(post.category)}</span>
+              ${post.hasExpertBoost ? '<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[11px] font-extrabold">⚡ Đã mời Chuyên gia - 99k</span>' : ''}
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-base font-extrabold text-sage-900 mb-1.5">${escapeHtml(post.title)}</h3>
+            <p class="text-xs sm:text-sm text-sage-700 leading-relaxed">${escapeHtml(post.content)}</p>
+          </div>
+
+          <div class="flex items-center justify-between pt-2 border-t border-beige-200 text-xs">
+            <div class="flex items-center gap-4">
+              <button onclick="likeForumPost('${post.id}')" class="font-bold text-sage-700 hover:text-rose-600 transition">❤️ Hữu ích (${post.likes})</button>
+              <span class="text-sage-500">💬 ${post.comments.length} bình luận</span>
+            </div>
+            ${!post.hasExpertBoost ? `
+              <button onclick="boostExistingPostWithExpert('${post.id}')" class="px-3 py-1 rounded-full bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 font-bold transition">
+                ⚡ Mời Chuyên gia giải đáp (99k)
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Luồng bình luận -->
+          <div class="space-y-2.5 pt-2">
+            ${post.comments.map(c => `
+              <div class="p-3.5 rounded-2xl ${c.isExpert ? 'bg-gradient-to-r from-amber-50 to-sage-50 border border-amber-300' : 'bg-beige-50 border border-beige-200'} text-xs">
+                <div class="flex items-center gap-2 font-bold ${c.isExpert ? 'text-amber-900' : 'text-sage-900'} mb-1">
+                  <span>${escapeHtml(c.author)}</span>
+                  ${c.isExpert ? '<span class="px-2 py-0.5 rounded-full bg-amber-500 text-white text-[10px]">Chuyên gia xác thực</span>' : ''}
+                </div>
+                <p class="text-sage-800 leading-relaxed">${escapeHtml(c.text)}</p>
+              </div>
+            `).join('')}
+
+            <!-- Form bình luận -->
+            <form onsubmit="event.preventDefault(); addForumComment('${post.id}', this);" class="flex gap-2 pt-1">
+              <input type="text" name="commentInput" placeholder="Chia sẻ kinh nghiệm của bạn dưới bài viết..." class="flex-1 px-3.5 py-2 rounded-full bg-beige-50 border border-sage-200 text-xs focus:outline-none focus:border-sage-500" />
+              <button type="submit" class="px-4 py-2 rounded-full bg-sage-500 hover:bg-sage-600 text-white text-xs font-bold">Gửi</button>
+            </form>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function submitForumPost() {
+      const category = document.getElementById('forumPostCategory').value;
+      const title = document.getElementById('forumPostTitle').value.trim();
+      const content = document.getElementById('forumPostContent').value.trim();
+      const wantExpert = document.getElementById('forumExpertBoostCheckbox').checked;
+
+      if (!title || !content) {
+        showToast('Vui lòng nhập tiêu đề và nội dung câu hỏi!');
+        return;
+      }
+
+      const createPost = (withExpert) => {
+        const newPost = {
+          id: 'post_' + Date.now(),
+          author: appState.user ? appState.user.name : 'Chủ quán Khởi Nghiệp',
+          storeInfo: `${appState.storeProfile.name} (${appState.storeProfile.product} • ${appState.storeProfile.area})`,
+          category,
+          title,
+          content,
+          time: 'Vừa xong',
+          likes: 1,
+          hasExpertBoost: withExpert,
+          comments: withExpert
+            ? [
+                {
+                  author: 'LS. Trần Hoàng Nam — Chuyên gia Khai Lộ',
+                  isExpert: true,
+                  text: `Chào bạn, cảm ơn bạn đã sử dụng gói Giải đáp nhanh 99k. Với mô hình ${appState.storeProfile.product} quy mô ${appState.storeProfile.area}, bạn cần ưu tiên hoàn thiện Giấy ĐKKD và hồ sơ PCCC/VSATTP trước khi ký hợp đồng thuê dài hạn. Mình đã gửi kèm checklist chi tiết vào Kho Hồ Sơ của quán bạn!`,
+                },
+              ]
+            : [],
+        };
+        appState.forumPosts.unshift(newPost);
+        document.getElementById('forumPostTitle').value = '';
+        document.getElementById('forumPostContent').value = '';
+        document.getElementById('forumExpertBoostCheckbox').checked = false;
+        renderForumPosts();
+        showToast(withExpert ? 'Đã đăng bài & nhận giải đáp chi tiết từ Chuyên gia!' : 'Đã đăng bài lên Diễn đàn Cùng Kinh Doanh!');
+      };
+
+      if (wantExpert) {
+        document.getElementById('payServiceTitle').textContent = 'Gói Mời Chuyên Gia Giải Đáp Trên Diễn Đàn';
+        document.getElementById('payServiceDesc').textContent = 'Luật sư & Chuyên gia thuế phản hồi trực tiếp dưới bài viết của bạn';
+        document.getElementById('payServiceAmount').textContent = '99.000đ';
+        appState.pendingPaymentCallback = () => createPost(true);
+        openPaymentModal();
+      } else {
+        createPost(false);
+      }
+    }
+
+    function boostExistingPostWithExpert(postId) {
+      const post = appState.forumPosts.find(p => p.id === postId);
+      if (!post) return;
+      document.getElementById('payServiceTitle').textContent = 'Mời Chuyên Gia Giải Đáp Bài Viết (99k)';
+      document.getElementById('payServiceDesc').textContent = post.title;
+      document.getElementById('payServiceAmount').textContent = '99.000đ';
+      appState.pendingPaymentCallback = () => {
+        post.hasExpertBoost = true;
+        post.comments.push({
+          author: 'Chuyên gia Lê Thu Hà — Chuyên gia Khai Lộ',
+          isExpert: true,
+          text: 'Chào bạn, về trường hợp này bạn hoàn toàn yên tâm thực hiện theo quy định tại Thông tư 40/2021/TT-BTC và Nghị định 50/2024/NĐ-CP. Nếu cần rà soát trực tiếp bộ giấy tờ, bạn có thể đặt lịch 1-1 ở mục Kết Nối Chuyên Gia nhé!',
+        });
+        renderForumPosts();
+        showToast('Chuyên gia đã vào giải đáp dưới bình luận!');
+      };
+      openPaymentModal();
+    }
+
+    function addForumComment(postId, form) {
+      const txt = form.commentInput.value.trim();
+      if (!txt) return;
+      const post = appState.forumPosts.find(p => p.id === postId);
+      if (!post) return;
+      post.comments.push({
+        author: appState.user ? appState.user.name : `Chủ quán ${appState.storeProfile.name}`,
+        isExpert: false,
+        text: txt,
+      });
+      renderForumPosts();
+    }
+
+    function likeForumPost(postId) {
+      const post = appState.forumPosts.find(p => p.id === postId);
+      if (post) {
+        post.likes++;
+        renderForumPosts();
+      }
+    }
+
+    // =========================================================================
+    // 10. XÁC THỰC ĐĂNG NHẬP (GOOGLE & SĐT OTP) + MODALS + HELPERS
+    // =========================================================================
+    function openAuthModal() {
+      const m = document.getElementById('authModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const m = document.getElementById('authModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function loginWithGoogle() {
+      appState.user = { name: 'Minh Anh (Google)', method: 'Google' };
+      updateAuthUI();
+      closeAuthModal();
+      showToast('Đăng nhập thành công bằng tài khoản Google!');
+    }
+
+    function sendOTPCode() {
+      const phone = document.getElementById('phoneInput').value.trim();
+      if (phone.length < 9) {
+        showToast('Vui lòng nhập số điện thoại hợp lệ!');
+        return;
+      }
+      document.getElementById('displayPhoneNumber').textContent = phone;
+      document.getElementById('phoneStep1').classList.add('hidden');
+      document.getElementById('phoneStep2').classList.remove('hidden');
+      showToast('Mã OTP 123456 đã được gửi tới điện thoại của bạn!');
+    }
+
+    function resetPhoneStep() {
+      document.getElementById('phoneStep2').classList.add('hidden');
+      document.getElementById('phoneStep1').classList.remove('hidden');
+    }
+
+    function verifyOTPCode() {
+      const otp = document.getElementById('otpInput').value.trim();
+      if (otp.length !== 6) {
+        showToast('Vui lòng nhập đủ 6 chữ số OTP!');
+        return;
+      }
+      const phone = document.getElementById('displayPhoneNumber').textContent;
+      appState.user = { name: `Chủ quán (${phone})`, method: 'OTP' };
+      updateAuthUI();
+      closeAuthModal();
+      showToast('Xác thực OTP thành công!');
+    }
+
+    function updateAuthUI() {
+      if (appState.user) {
+        document.getElementById('authBtnLabel').textContent = appState.user.name;
+        document.getElementById('onboardingAuthBtn').textContent = `✓ ${appState.user.name}`;
+      }
+    }
+
+    function openDetailModal() {
+      const m = document.getElementById('detailModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const m = document.getElementById('detailModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openPaymentModal() {
+      const m = document.getElementById('paymentModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closePaymentModal() {
+      const m = document.getElementById('paymentModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmPaymentSuccess() {
+      closePaymentModal();
+      if (typeof appState.pendingPaymentCallback === 'function') {
+        appState.pendingPaymentCallback();
+        appState.pendingPaymentCallback = null;
+      }
+    }
+
+    function showToast(message) {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-3 rounded-2xl bg-sage-900 text-white text-xs sm:text-sm font-semibold shadow-lg border border-sage-700 transition-all';
+      el.textContent = `💠 ${message}`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatBoldMarkdown(text) {
+      return text.replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-sage-900">$1</strong>');
+    }
+
+    // Hỗ trợ Drag & Drop trực tiếp cho AI Scan
+    window.addEventListener('DOMContentLoaded', () => {
+      initChatbot();
+
+      const dropZone = document.getElementById('dropZone');
+      if (dropZone) {
+        dropZone.addEventListener('dragover', e => {
+          e.preventDefault();
+          dropZone.classList.add('border-sage-600', 'bg-sage-50');
+        });
+        dropZone.addEventListener('dragleave', () => {
+          dropZone.classList.remove('border-sage-600', 'bg-sage-50');
+        });
+        dropZone.addEventListener('drop', e => {
+          e.preventDefault();
+          dropZone.classList.remove('border-sage-600', 'bg-sage-50');
+          if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+            handleContractFileUpload({ target: { files: e.dataTransfer.files } });
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
